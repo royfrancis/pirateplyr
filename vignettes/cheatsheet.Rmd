@@ -1,8 +1,8 @@
 ---
-title: "genzplyr Cheat Sheet 📋💅"
+title: "pirateplyr Cheat Sheet 🏴‍☠️⚓️"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{genzplyr Cheat Sheet 📋💅}
+  %\VignetteIndexEntry{pirateplyr Cheat Sheet 🏴‍☠️⚓️}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,174 +14,238 @@ knitr::opts_chunk$set(
 )
 ```
 
-## Quick reference guide
+# Welcome Aboard
+
+**Remember**: This be dplyr with a Jolly Roger. Everything that works in dplyr sails here too!
+
+*Keep plunderin' yer data fer gold, matey!* 🦜💰
 
 ### Data filtering and selection
-```r
-# Filter rows (remove what you don't want)
-df |> yeet(age > 18, score > 70)
 
-# Select columns (vibe check which ones matter)
-df |> vibe_check(name, age, score)
-df |> vibe_check(starts_with("test"))
-df |> vibe_check(-id)  # everything except id
+```{r}
+# Plunder rows (toss the barnacles overboard)
+mtcars |> plunder(mpg > 20, hp > 90)
+
+# Ransack columns (keep only the good loot)
+mtcars |> ransack(mpg, cyl, hp)
+mtcars |> ransack(dplyr::starts_with("d")) # matches 'disp' and 'drat'
+mtcars |> ransack(-gear)            # everything except gear
 ```
 
 ### Data transformation
-```r
-# Create/modify columns (give your data a glow up)
-df |> glow_up(
-  age_squared = age^2,
-  is_adult = age >= 18,
-  score_scaled = scale(score)
+
+```{r}
+mtcars |> polish(
+  mpg_squared = mpg^2,
+  is_efficient = mpg >= 20,
+  hp_scaled = scale(hp)
 )
 
-# Rename columns (lowkey change names)
-df |> lowkey(
-  years_old = age,
-  test_score = score
+mtcars |> christen(
+  miles_per_gallon = mpg,
+  weight = wt
 )
 ```
 
 ### Sorting and arrangement
-```r
-# Sort data (by slay factor)
-df |> slay(score)           # ascending
-df |> slay(desc(score))     # descending
-df |> slay(age, desc(score)) # multiple columns
+
+```{r}
+# Order the crew
+mtcars |> roster(hp)            # ascending horsepower
+mtcars |> roster(desc(hp))      # descending horsepower
+mtcars |> roster(cyl, desc(hp)) # multiple columns
 ```
 
 ### Grouping and summarizing
-```r
-# Group data (squad up)
-df |> squad_up(category)
 
-# Summarize (no cap, real stats only)
-df |> no_cap(
-  avg_score = mean(score),
+```{r}
+mtcars |> muster(cyl)
+
+mtcars |> tally_ho(
+  avg_mpg = mean(mpg),
   total = n(),
-  max_age = max(age)
+  max_hp = max(hp)
 )
 
-# Combined
-df |> 
-  squad_up(category) |>
-  no_cap(avg_score = mean(score)) |>
-  disband()  # ungroup when done
+mtcars |>
+  muster(cyl) |>
+  tally_ho(avg_mpg = mean(mpg)) |>
+  belay()  # ungroup when done
 ```
 
 ### Data inspection
-```r
-# Get unique values (periodt, no duplicates)
-df |> periodt(category)
 
-# Count occurrences (it's giving frequency table)
-df |> its_giving(category)
-df |> its_giving(category, status)
-
-# Take first n rows (send it)
-df |> send_it(10)  # top 10 rows
-
-# Extract a column (main character energy)
-ages <- df |> main_character(age)
+```{r}
+mtcars |> plank(cyl)  # Remove duplicates based on cylinders
+mtcars |> doubloons(cyl)  # Count doubloons in each chest (cylinders)
+mtcars |> doubloons(cyl, am)  # Count doubloons with status (cyl + transmission)
+mtcars |> helm(10)  # Take command of the first 10 rows
+mpgs <- mtcars |> yoink(mpg)  # Yoink a column for your pocket
 ```
 
-## Common patterns that go hard
+## Common voyages that slap
 
-### Pattern 1: Filter, transform, sort
+### Pattern 1: Plunder, polish, roster
+
 ```r
 data |>
-  yeet(condition) |>
-  glow_up(new_var = calculation) |>
-  slay(desc(new_var))
+  plunder(condition) |>
+  polish(new_var = calculation) |>
+  roster(desc(new_var))
 ```
 
-### Pattern 2: Group analysis
+### Pattern 2: Muster the fleet
+
 ```r
 data |>
-  squad_up(group_var) |>
-  no_cap(
+  muster(group_var) |>
+  tally_ho(
     mean_val = mean(value),
     count = n()
   ) |>
-  slay(desc(mean_val))
+  roster(desc(mean_val))
 ```
 
-### Pattern 3: Data cleaning
+### Pattern 3: Scrub the deck
+
 ```r
 data |>
-  periodt() |>                    # remove duplicates
-  yeet(!is.na(important_col)) |> # remove missing
-  vibe_check(needed_cols) |>     # keep only what matters
-  lowkey(better_name = old_name) # rename
+  plank() |>
+  plunder(!is.na(important_col)) |>
+  ransack(needed_cols) |>
+  christen(better_name = old_name)
 ```
 
-### Pattern 4: Top N by group
+### Pattern 4: Top N per crew
+
 ```r
 data |>
-  squad_up(category) |>
-  slay(desc(score)) |>
-  send_it(3) |>      # top 3 per group
-  disband()
+  muster(category) |>
+  roster(desc(score)) |>
+  helm(3) |>
+  belay()
 ```
 
 ## Banding together: Joins
+
 Using the following tables:
-```r
-df1 <- data.frame(id = 1:3, name = c("Alice", "Bob", "Charlie"))
+
+```{r}
+df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
 df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
 ```
 
-### Left join
-```r
-df1 |> link_up(df2, by = "id")
+### Port (left join)
+
+```{r}
+df1 |> port(df2, by = "id")
 ```
 
-### Right join
-```r
-df1 |> clout_chase(df2, by = "id")
+### Starboard (right join)
+
+```{r}
+df1 |> starboard(df2, by = "id")
 ```
 
-### Inner join
-```r
-df1 |> mutuals_only(df2, by = "id")
+### Aboard (inner join)
+
+```{r}
+df1 |> aboard(df2, by = "id")
 ```
 
-### Full join
-```r
-df1 |> everyone_in_the_groupchat(df2, by = "id")
+### Armada (full join)
+
+```{r}
+df1 |> armada(df2, by = "id")
 ```
 
-### Anti join
-```r
-df1 |> ghost(df2, by = "id")
+### Maroon (anti join)
+
+```{r}
+df1 |> maroon(df2, by = "id")
 ```
 
-### Semi join
-```r
-df1 |> only_the_reals(df2, by = "id")
-```
+### Allies (semi join)
 
+```{r}
+df1 |> allies(df2, by = "id")
+```
 
 ## Combining with regular dplyr
 
 Mix and match! It's all compatible:
-```r
+
+```{r}
 mtcars |>
-  yeet(mpg > 20) |>
-  mutate(kpg = mpg * 1.6) |>  # regular dplyr
-  vibe_check(mpg, kpg, hp) |>
-  filter(hp > 100) |>          # regular dplyr
-  slay(desc(kpg))
+  plunder(mpg > 20) |>
+  mutate(kpg = mpg * 1.6) |>
+  ransack(mpg, kpg, hp) |>
+  filter(hp > 100) |>
+  roster(desc(kpg))
 ```
 
-## Pro tips
+## Pro Tips
 
-1. **Pipe game strong**: Use `|>` or `%>%` to chain operations
-2. **Vibe check early**: Select columns you need first to speed things up
-3. **Squad up strategically**: Group before summarizing
-4. **Don't forget to disband**: Ungroup when you're done with grouped operations
-5. **Main character usage**: Use `main_character()` when you need a vector, not a data frame
+1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
+2. **Ransack early**: Select the treasure first for faster voyages.
+3. **Muster smartly**: Group before tallying.
+4. **Belay after duty**: Ungroup once the crew's report is logged.
+5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
+
+## Debugging tips
+
+If something's not working:
+
+- Check your parentheses and commas.
+- Make sure you're piping (`|>`) between steps.
+- Verify column names (they're case-sensitive).
+- Use `glimpse()` or `head()` between steps to check your data.
+
+## Most common combos
+
+```{r}
+# The "I need quick spoils" combo
+df |>
+  muster(group) |>
+  tally_ho(avg = mean(value), count = n())
+
+# The "show me the fiercest" combo
+df |>
+  plunder(condition) |>
+  roster(desc(score)) |>
+  helm(5)
+
+# The "scrub the decks" combo
+df |>
+  plank() |>
+  plunder(!is.na(key_column)) |>
+  ransack(needed_columns)
+
+# The "make it gleam" combo
+df |>
+  christen(nice_name = ugly_name) |>
+  polish(formatted = format(value, digits = 2)) |>
+  roster(nice_name)
+```
+
+## Combining with regular dplyr
+
+Mix and match! It's all compatible:
+
+```{r}
+mtcars |>
+  plunder(mpg > 20) |>
+  mutate(kpg = mpg * 1.6) |>  # regular dplyr
+  ransack(mpg, kpg, hp) |>
+  filter(hp > 100) |>          # regular dplyr
+  roster(desc(kpg))
+```
+
+1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
+2. **Ransack early**: Select the treasure first for faster voyages.
+3. **Muster smartly**: Group before tallying.
+4. **Belay after duty**: Ungroup once the crew's report is logged.
+5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
 
 ## Debugging tips
 
@@ -194,33 +258,33 @@ If something's not working:
 
 ## Most common combos
 
-```r
-# The "I need quick stats" combo
+```{r}
+# The "I need quick spoils" combo
 df |> 
-  squad_up(group) |> 
-  no_cap(avg = mean(value), count = n())
+  muster(group) |> 
+  tally_ho(avg = mean(value), count = n())
 
-# The "show me the best" combo  
+# The "show me the fiercest" combo  
 df |> 
-  yeet(condition) |> 
-  slay(desc(score)) |> 
-  send_it(5)
+  plunder(condition) |> 
+  roster(desc(score)) |> 
+  helm(5)
 
-# The "clean this mess" combo
+# The "scrub the decks" combo
 df |>
-  periodt() |>
-  yeet(!is.na(key_column)) |>
-  vibe_check(needed_columns)
+  plank() |>
+  plunder(!is.na(key_column)) |>
+  ransack(needed_columns)
 
-# The "make it pretty" combo
+# The "make it gleam" combo
 df |>
-  lowkey(nice_name = ugly_name) |>
-  glow_up(formatted = format(value, digits = 2)) |>
-  slay(nice_name)
+  christen(nice_name = ugly_name) |>
+  polish(formatted = format(value, digits = 2)) |>
+  roster(nice_name)
 ```
 
 ---
 
-**Remember**: This is just dplyr with a personality. Everything that works in dplyr works here too!
+**Remember**: This be dplyr with a Jolly Roger. Everything that works in dplyr sails here too!
 
-*Keep slaying your data analysis fr fr* 🔥
+*Keep plunderin' yer data fer gold, matey!* 🦜💰

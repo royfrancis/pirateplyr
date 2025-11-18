@@ -1,12 +1,12 @@
-url: https://hadley.github.io/genzplyr/
+url: https://royfrancis.github.io/pirateplyr/
 template:
   bootstrap: 5
 
 navbar:
   left:
-    - text: IYKYK
+    - text: Treasure Map
       href: reference/index.html
-    - text: Tea
+    - text: Galley Log
       menu:
-      - text: "genzplyr Cheat Sheet 📋💅"
+      - text: "pirateplyr Cheat Sheet 🏴‍☠️⚓️"
         href: articles/cheatsheet.html

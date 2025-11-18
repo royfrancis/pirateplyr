@@ -1,46 +1,47 @@
-# genzplyr 💅 <a href="https://hadley.github.io/genzplyr/"><img src="man/figures/logo.png" align="right" height="120" alt="genzplyr website" /></a>
+# pirateplyr 🏴‍☠️ <a href="https://github.com/royfrancis/pirateplyr"><img src="man/figures/logo.png" align="right" height="120" alt="pirateplyr jolly roger" /></a>
 
-> dplyr but make it bussin fr fr no cap
+[![ci_badge](https://github.com/royfrancis/pirateplyr/workflows/pkgdown/badge.svg)](https://github.com/royfrancis/pirateplyr/actions?workflow=pkgdown)
 
-## What is this?
+> dplyr but hoist the colors and let the data plunder begin ⚓️
 
-`genzplyr` is an alternative syntax for `dplyr` that replaces boring old function names with GenZ slang. Your data wrangling is about to hit different.
+## What be this?
+
+`pirateplyr` be an alternative syntax for `dplyr` that swaps bland function names fer salty sea-dog slang. Yer tidy workflows stay compatible, but now every pipe mutters "arr" while it sails down the data deck.
 
 ## Installation
 
 ```r
-pak::pak("hadley/genzplyr")
+pak::pak("royfrancis/pirateplyr")
 ```
 
-## The translation guide
+## Code of the colors
 
-| dplyr verb | genzplyr verb | Meaning |
-|------------|---------------|---------|
-| `filter()` | `yeet()` | Remove rows that don't pass the vibe check |
-| `select()` | `vibe_check()` | Keep only columns that matter |
-| `mutate()` | `glow_up()` | Transform your data into its best self |
-| `summarise()` | `no_cap()` | Get real summary stats, no lies |
-| `arrange()` | `slay()` | Sort by slay factor |
-| `group_by()` | `squad_up()` | Group data into squads |
-| `ungroup()` | `disband()` | Break up the squad |
-| `rename()` | `lowkey()` | Change names on the down-low |
-| `distinct()` | `periodt()` | Remove duplicates, and that's on periodt |
-| `pull()` | `main_character()` | Extract a column (give it main character energy) |
-| `slice_head()` | `send_it()` | Take the top rows and send it |
-| `count()` | `its_giving()` | Count occurrences (it's giving statistics) |
-| `left_join()` | `link_up()` | Merge datasets but keep all your day-ones (left table stays main squad)|
-| `right_join()` | `clout_chase()` | Merge, but the other chums call the shots on who stays (right table is main squad)|
-| `inner_join()` | `mutuals_only()` | Merge, but only keep rows where both tables are mutually following each other |
-| `full_join()` | `everyone_in_the_groupchat()` | Bring everyone, even if messy (keeps all rows) |
-| `anti_join()` | `ghost()` | Forget about those who don't vibe with you (remove non-matching rows)|
-| `semi_join()` | `only_the_reals()` | Just keep the rows that vibe with both tables (matching rows only) |
+| dplyr verb | pirateplyr verb | Meaning |
+|------------|-----------------|---------|
+| `filter()` | `plunder()` | Grab the shiny rows, leave the boring barnacles behind |
+| `select()` | `ransack()` | Ransack yer data and keep them columns worth plunderin' |
+| `mutate()` | `polish()` | Shine up yer columns like stolen silverware |
+| `summarise()` | `tally_ho()` | Round up all the scurvy dogs ye got, hope there be enough rum |
+| `arrange()` | `roster()` | Line 'em up to feed them to the sharks |
+| `group_by()` | `muster()` | Gather yer data into suspicious pirate mobs |
+| `ungroup()` | `belay()` | Dismiss the crew, back to individual sea dogs |
+| `rename()` | `christen()` | Rechristen yer columns with proper seafarin' names |
+| `distinct()` | `plank()` | Make duplicates walk the plank, only unique dogs survive |
+| `pull()` | `yoink()` | Snatch a single column right out o' there, it's yers now! |
+| `slice_head()` | `helm()` | Take command of the first *n* rows from the helm |
+| `count()` | `doubloons()` | Count how many doubloons ye got in each treasure chest |
+| `left_join()` | `port()` | Join from the port side so the left table stays aboard |
+| `right_join()` | `starboard()` | Join from the starboard side so the right table stays aboard |
+| `inner_join()` | `aboard()` | Only scallywags aboard both ships make the cut |
+| `full_join()` | `armada()` | Bring the whole fleet together, every last bilge rat |
+| `anti_join()` | `maroon()` | Strand rows with no match on a deserted isle |
+| `semi_join()` | `allies()` | Keep rows that have allies in the other ship |
 
+## Voyages that slap the mainmast
 
-## Examples that slap
+### Basic raid
 
-### Basic workflow
-
-**Old way (cringe):**
+**Crusty landlubber method:**
 ```r
 mtcars |>
   filter(mpg > 20) |>
@@ -49,18 +50,18 @@ mtcars |>
   arrange(desc(mpg))
 ```
 
-**New way (bussin):**
+**Proper pirate raid:**
 ```r
 mtcars |>
-  yeet(mpg > 20) |>
-  vibe_check(mpg, cyl, hp) |>
-  glow_up(kpg = mpg * 1.6) |>
-  slay(desc(mpg))
+  plunder(mpg > 20) |>
+  ransack(mpg, cyl, hp) |>
+  polish(kpg = mpg * 1.6) |>
+  roster(desc(mpg))
 ```
 
-### Grouped summaries
+### Mustered tallies
 
-**Old way:**
+**Old merchant routine:**
 ```r
 mtcars |>
   group_by(cyl) |>
@@ -71,131 +72,114 @@ mtcars |>
   arrange(desc(avg_mpg))
 ```
 
-**New way (hits different):**
+**New salty stratagem:**
 ```r
 mtcars |>
-  squad_up(cyl) |>
-  no_cap(
+  muster(cyl) |>
+  tally_ho(
     avg_mpg = mean(mpg),
     max_hp = max(hp)
   ) |>
-  slay(desc(avg_mpg))
+  roster(desc(avg_mpg))
 ```
 
-### Complex analysis
+### High-seas analytics
 
 ```r
-# Find high-performance 4-cylinder cars
+# Track the swiftest four-cylinder cutters
 mtcars |>
-  yeet(cyl == 4, hp > 90) |>           # Only 4-cyl with decent power
-  vibe_check(mpg, hp, wt, qsec) |>     # Relevant columns only
-  glow_up(                              # Add some calculations
+  plunder(cyl == 4, hp > 90) |>      # Keep only the nimble sloops
+  ransack(mpg, hp, wt, qsec) |>      # Stow the vital cargo
+  polish(                            # Shine up fresh calculations
     power_to_weight = hp / wt,
     efficiency_score = mpg * hp / wt
   ) |>
-  slay(desc(efficiency_score)) |>      # Sort by best score
-  send_it(5)                            # Top 5
+  roster(desc(efficiency_score)) |>    # Crown the captains
+  helm(5)                            # Take the top five decks
 ```
 
-### Renaming columns lowkey
+### Rename the fleet
 
 ```r
 mtcars |>
-  lowkey(
+  christen(
     miles_per_gallon = mpg,
     horse_power = hp,
-    weight = wt
+    weight_in_tons = wt
   ) |>
-  vibe_check(miles_per_gallon, horse_power, weight)
+  ransack(miles_per_gallon, horse_power, weight_in_tons)
 ```
 
-### Getting unique values periodt
+### Walk the plank
 
 ```r
-# See what cylinder options exist
+# Spot the distinct rigs
 mtcars |>
-  periodt(cyl) |>
-  slay(cyl)
+  plank(cyl) |>
+  roster(cyl)
 
-# Count cars by cylinder and gear combo
+# Count doubloons per crew and rigging
 mtcars |>
-  its_giving(cyl, gear) |>
-  slay(desc(n))
+  doubloons(cyl, gear) |>
+  roster(desc(n))
 ```
 
-### Extract main character data
+### Yoink the treasure
 
 ```r
-# Get all MPG values as a vector
-mpg_values <- mtcars |>
-  yeet(cyl == 4) |>
-  main_character(mpg)
+# Nab MPG for four-cylinder sloops
+mpg_four <- mtcars |>
+  plunder(cyl == 4) |>
+  yoink(mpg)
 
-mean(mpg_values)  # Average MPG for 4-cylinder cars
+mean(mpg_four)  # Average MPG fer nimble ships
 ```
 
-### The full send
+### Full broadside
 
 ```r
-# Complete analysis that's absolutely bussin
+# Entire campaign fer fearless buccaneers
 mtcars |>
-  yeet(hp > 100) |>                    # Yeet the weak cars
-  vibe_check(mpg, cyl, hp, wt) |>      # Vibe check our columns
-  glow_up(                              # Glow up the data
+  plunder(hp > 100) |>                 # Toss the weak-limbed deckhands
+  ransack(mpg, cyl, hp, wt) |>         # Keep only the prized cargo
+  polish(                              # Buff up the booty
     hp_per_ton = hp / (wt / 2),
     efficiency = mpg / (hp / 100)
   ) |>
-  squad_up(cyl) |>                     # Squad up by cylinders
-  no_cap(                               # Get the real stats
+  muster(cyl) |>                       # Muster by cannon count
+  tally_ho(
     avg_hp = mean(hp),
     avg_mpg = mean(mpg),
     avg_efficiency = mean(efficiency),
-    squad_size = n()
+    crew = n()
   ) |>
-  disband() |>                         # Disband the squads
-  slay(desc(avg_efficiency)) |>        # Sort by slay factor
-  send_it(10)                          # Send it!
+  belay() |>                           # Dismiss the muster
+  roster(desc(avg_efficiency)) |>        # Crown the sharpest crews
+  helm(10)                             # Command the top ten decks
 ```
 
-## Run the demo
+## Tips fer smooth sailin'
 
-```r
-demo_genzplyr()
-```
+- **Pipe like a captain:** Chain verbs with `|>` or `%>%` and keep the current hoisted.
+- **Muster before tallying:** `muster()` before `tally_ho()` keeps yer squads tidy.
+- **Belay when finished:** `belay()` after summaries so future verbs don't stay grouped.
+- **Christen smartly:** Rename columns the crew can shout without trippin' over their tongues.
+- **Check the hold:** Drop in `glimpse()` or `head()` between verbs to avoid mutiny.
 
-## Why tho?
+## Nautical glossary
 
-Because data science should be fun and your code should reflect your personality. Also, imagine the look on your professor's face when you submit an analysis using `yeet()` and `squad_up()`.
-
-## Is this production ready?
-
-Bestie, this is for vibes only. Maybe don't use this in your Fortune 500 company's quarterly earnings report.
-
-## Contributing
-
-PRs welcome! Got better GenZ slang? Submit a pull request and let's make this even more bussin.
-
-## Slang glossary
-
-- **Bussin**: Really good, excellent
-- **Fr fr**: For real for real (emphasizing truth)
-- **No cap**: No lie, being truthful
-- **Yeet**: To throw away or discard
-- **Vibe check**: To assess if something is acceptable
-- **Glow up**: A transformation to a better version
-- **Slay**: To do something exceptionally well
-- **Squad**: A group of people/things
-- **Lowkey**: Subtle, on the down-low
-- **Periodt**: Emphasis at the end of a statement (like "period" but more)
-- **Main character**: The protagonist, the one in focus
-- **Send it**: Go for it, commit fully
-- **It's giving...**: It's giving off vibes of...
-- **Hits different**: Has a unique, special quality
+- **Ahoy**: Standard greeting when the package loads, signalin' friendly intentions.
+- **Belay**: Stop what ye were doin' and break the formation.
+- **Doubloons**: Hard-earned counts of booty.
+- **Helm**: Where the captain stands to steer the data ship.
+- **Muster**: Roll call fer the crew before a raid.
+- **Plunder**: Seize precious rows without remorse.
+- **Yoink**: Snatch treasure and hide it in yer pocket.
 
 ## License
 
-MIT but like, do whatever you want with this, it's just for fun fr fr
+MIT, matey. Use it wise, share it fair, and remember to swab the deck after deployin' it.
 
 ---
 
-*This package is satire but the code actually works no cap*
+*This package be satire, but the code charts true north. Arr! 🦜*

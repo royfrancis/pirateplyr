@@ -15,7 +15,7 @@ roster(.data, ...)
 A rostered data frame
 }
 \description{
-Line 'em up to feed them to the sharks (arrange equivalent)
+Line 'em up to feed the sharks (arrange equivalent)
 }
 \examples{
 mtcars |> roster(desc(mpg), hp)

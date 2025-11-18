@@ -59,7 +59,7 @@ tally_ho <- function(.data, ...) {
 
 #' Roster yer crew
 #'
-#' Line 'em up to feed them to the sharks (arrange equivalent)
+#' Line 'em up to feed the sharks (arrange equivalent)
 #'
 #' @param .data A data frame or tibble
 #' @param ... Variables to sort by

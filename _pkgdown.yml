@@ -1,6 +1,22 @@
 url: https://royfrancis.github.io/pirateplyr/
 template:
   bootstrap: 5
+  bslib:
+    bg: "#1a2430"
+    fg: "#f4f1e8"
+    primary: "#c3a35d"
+    secondary: "#2f5062"
+    success: "#4d8d7a"
+    warning: "#c57a3f"
+    danger: "#8a3b36"
+    info: "#507a9e"
+    link-color: "#c3a35d"
+    base_font:
+      google: "Fira Sans"
+    heading_font:
+      google: "Pirata One"
+  assets:
+    - pkgdown/extra.css
 
 navbar:
   left:

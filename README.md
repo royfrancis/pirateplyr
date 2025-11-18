@@ -22,7 +22,7 @@ pak::pak("royfrancis/pirateplyr")
 | `select()` | `ransack()` | Ransack yer data and keep them columns worth plunderin' |
 | `mutate()` | `polish()` | Shine up yer columns like stolen silverware |
 | `summarise()` | `tally_ho()` | Round up all the scurvy dogs ye got, hope there be enough rum |
-| `arrange()` | `roster()` | Line 'em up to feed them to the sharks |
+| `arrange()` | `roster()` | Line 'em up to feed the sharks |
 | `group_by()` | `muster()` | Gather yer data into suspicious pirate mobs |
 | `ungroup()` | `belay()` | Dismiss the crew, back to individual sea dogs |
 | `rename()` | `christen()` | Rechristen yer columns with proper seafarin' names |

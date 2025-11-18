@@ -4,6 +4,7 @@ Version: 0.0.0.9000
 Authors@R: c(
     person("Roy", "Francis", , "roy.m.francis@outlook.com", role = c("aut", "cre"))
   )
+Maintainer: Roy Francis <roy.m.francis@outlook.com>
 Description: `pirateplyr` be an alternative syntax for `dplyr` that trades 
     landlubber commands fer pirate jargon. Hoist verbs like `plunder()`, 
     `muster()`, and `tally_ho()` while keepin' full tidyverse compatibility.

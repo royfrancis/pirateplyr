@@ -23,6 +23,9 @@ knitr::opts_chunk$set(
 ### Data filtering and selection
 
 ```{r}
+library(pirateplyr)
+library(dplyr)
+
 # Plunder rows (toss the barnacles overboard)
 mtcars |> plunder(mpg > 20, hp > 90)
 
@@ -178,13 +181,11 @@ Mix and match! It's all compatible:
 ```{r}
 mtcars |>
   plunder(mpg > 20) |>
-  mutate(kpg = mpg * 1.6) |>
+  mutate(kpg = mpg * 1.6) |>  # regular dplyr
   ransack(mpg, kpg, hp) |>
-  filter(hp > 100) |>
+  filter(hp > 100) |>          # regular dplyr
   roster(desc(kpg))
 ```
-
-## Pro Tips
 
 1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
 2. **Ransack early**: Select the treasure first for faster voyages.
@@ -192,54 +193,7 @@ mtcars |>
 4. **Belay after duty**: Ungroup once the crew's report is logged.
 5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
 
-## Debugging tips
-
-If something's not working:
-
-- Check your parentheses and commas.
-- Make sure you're piping (`|>`) between steps.
-- Verify column names (they're case-sensitive).
-- Use `glimpse()` or `head()` between steps to check your data.
-
-## Most common combos
-
-```{r}
-# The "I need quick spoils" combo
-df |>
-  muster(group) |>
-  tally_ho(avg = mean(value), count = n())
-
-# The "show me the fiercest" combo
-df |>
-  plunder(condition) |>
-  roster(desc(score)) |>
-  helm(5)
-
-# The "scrub the decks" combo
-df |>
-  plank() |>
-  plunder(!is.na(key_column)) |>
-  ransack(needed_columns)
-
-# The "make it gleam" combo
-df |>
-  christen(nice_name = ugly_name) |>
-  polish(formatted = format(value, digits = 2)) |>
-  roster(nice_name)
-```
-
-## Combining with regular dplyr
-
-Mix and match! It's all compatible:
-
-```{r}
-mtcars |>
-  plunder(mpg > 20) |>
-  mutate(kpg = mpg * 1.6) |>  # regular dplyr
-  ransack(mpg, kpg, hp) |>
-  filter(hp > 100) |>          # regular dplyr
-  roster(desc(kpg))
-```
+## Pro Tips
 
 1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
 2. **Ransack early**: Select the treasure first for faster voyages.
@@ -259,22 +213,34 @@ If something's not working:
 ## Most common combos
 
 ```{r}
-# The "I need quick spoils" combo
-df |> 
-  muster(group) |> 
-  tally_ho(avg = mean(value), count = n())
+set.seed(123)
+df <- data.frame(
+  group = c("captain", "crew", "crew", "stowaway", "captain", "crew"),
+  value = c(10.5, 8.7, 6.2, 9.1, 7.4, NA),
+  score = c(98, 85, 91, 76, 88, 82),
+  key_column = c("helm", "galley", NA, "charts", "rigging", "sails"),
+  ugly_name = c("anne", "jack", "mary", "pete", "liz", "sam"),
+  stringsAsFactors = FALSE
+)
+```
 
-# The "show me the fiercest" combo  
-df |> 
-  plunder(condition) |> 
-  roster(desc(score)) |> 
-  helm(5)
+```{r}
+# The "I need quick spoils" combo
+df |>
+  muster(group) |>
+  tally_ho(avg = mean(value, na.rm = TRUE), count = n())
+
+# The "show me the fiercest" combo
+df |>
+  plunder(score > 85) |>
+  roster(desc(score)) |>
+  helm(3)
 
 # The "scrub the decks" combo
 df |>
   plank() |>
   plunder(!is.na(key_column)) |>
-  ransack(needed_columns)
+  ransack(group, key_column, score)
 
 # The "make it gleam" combo
 df |>

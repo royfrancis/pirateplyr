@@ -20,33 +20,52 @@ knitr::opts_chunk$set(
 
 *Keep plunderin' yer data fer gold, matey!* 🦜💰
 
-### Data filtering and selection
+### Prepare the logbook
 
 ```{r}
 library(pirateplyr)
 library(dplyr)
 
+set.seed(1726)
+pirate_log <- data.frame(
+  ship = sample(c("Black Pearl", "Crimson Cutlass", "Stormcrow", "Sea Serpent"), 30, replace = TRUE),
+  crew_role = sample(c("Captain", "First Mate", "Gunner", "Navigator", "Deckhand"), 30, replace = TRUE),
+  loot_kg = sample(30:450, 30, replace = TRUE),
+  success_rate = round(runif(30, 0.45, 0.98), 2)
+)
+```
+
+We'll use `pirate_log`, a synthetic log of 30 voyages, for every example below.
+
+```{r}
+pirate_log |> helm(5)
+```
+
+### Data filtering and selection
+
+```{r}
 # Plunder rows (toss the barnacles overboard)
-mtcars |> plunder(mpg > 20, hp > 90)
+pirate_log |> plunder(success_rate > 0.75, loot_kg > 200)
 
 # Ransack columns (keep only the good loot)
-mtcars |> ransack(mpg, cyl, hp)
-mtcars |> ransack(starts_with("d")) # matches 'disp' and 'drat'
-mtcars |> ransack(-gear)            # everything except gear
+pirate_log |> ransack(ship, crew_role, loot_kg)
+pirate_log |> ransack(starts_with("s")) # matches 'ship' and 'success_rate'
+pirate_log |> ransack(-success_rate)      # everything except success_rate
 ```
 
 ### Data transformation
 
 ```{r}
-mtcars |> polish(
-  mpg_squared = mpg^2,
-  is_efficient = mpg >= 20,
-  hp_scaled = scale(hp)
+pirate_log |> polish(
+  loot_crates = round(loot_kg / 25, 1),
+  elite_mission = success_rate >= 0.85,
+  loot_z = as.numeric(scale(loot_kg))
 )
 
-mtcars |> christen(
-  miles_per_gallon = mpg,
-  weight = wt
+pirate_log |> christen(
+  vessel = ship,
+  role = crew_role,
+  haul_kg = loot_kg
 )
 ```
 
@@ -54,36 +73,36 @@ mtcars |> christen(
 
 ```{r}
 # Order the crew
-mtcars |> roster(hp)            # ascending horsepower
-mtcars |> roster(desc(hp))      # descending horsepower
-mtcars |> roster(cyl, desc(hp)) # multiple columns
+pirate_log |> roster(loot_kg)                 # ascending haul
+pirate_log |> roster(desc(loot_kg))           # descending haul
+pirate_log |> roster(ship, desc(success_rate)) # ship then best success
 ```
 
 ### Grouping and summarizing
 
 ```{r}
-mtcars |> muster(cyl)
+pirate_log |> muster(ship)
 
-mtcars |> tally_ho(
-  avg_mpg = mean(mpg),
-  total = n(),
-  max_hp = max(hp)
+pirate_log |> tally_ho(
+  avg_loot = mean(loot_kg),
+  missions = n(),
+  top_success = max(success_rate)
 )
 
-mtcars |>
-  muster(cyl) |>
-  tally_ho(avg_mpg = mean(mpg)) |>
+pirate_log |>
+  muster(ship) |>
+  tally_ho(avg_success = mean(success_rate), loot_total = sum(loot_kg)) |>
   belay()  # ungroup when done
 ```
 
 ### Data inspection
 
 ```{r}
-mtcars |> plank(cyl)  # Remove duplicates based on cylinders
-mtcars |> doubloons(cyl)  # Count doubloons in each chest (cylinders)
-mtcars |> doubloons(cyl, am)  # Count doubloons with status (cyl + transmission)
-mtcars |> helm(10)  # Take command of the first 10 rows
-mpgs <- mtcars |> yoink(mpg)  # Yoink a column for your pocket
+pirate_log |> plank(ship)  # Remove duplicate ship entries
+pirate_log |> doubloons(ship)  # Count doubloons per ship
+pirate_log |> doubloons(ship, crew_role)  # Count by ship and role
+pirate_log |> helm(5)  # Take command of the first 5 rows
+top_loot <- pirate_log |> yoink(loot_kg)  # Yoink the loot column
 ```
 
 ## Common voyages that slap
@@ -91,40 +110,40 @@ mpgs <- mtcars |> yoink(mpg)  # Yoink a column for your pocket
 ### Pattern 1: Plunder, polish, roster
 
 ```r
-data |>
-  plunder(condition) |>
-  polish(new_var = calculation) |>
-  roster(desc(new_var))
+pirate_log |>
+  plunder(success_rate > 0.7) |>
+  polish(loot_rank = dense_rank(desc(loot_kg))) |>
+  roster(desc(loot_rank))
 ```
 
 ### Pattern 2: Muster the fleet
 
 ```r
-data |>
-  muster(group_var) |>
+pirate_log |>
+  muster(ship) |>
   tally_ho(
-    mean_val = mean(value),
-    count = n()
+    avg_loot = mean(loot_kg),
+    missions = n()
   ) |>
-  roster(desc(mean_val))
+  roster(desc(avg_loot))
 ```
 
 ### Pattern 3: Scrub the deck
 
 ```r
-data |>
+pirate_log |>
   plank() |>
-  plunder(!is.na(important_col)) |>
-  ransack(needed_cols) |>
-  christen(better_name = old_name)
+  plunder(!is.na(success_rate)) |>
+  ransack(ship, crew_role, loot_kg) |>
+  christen(vessel = ship)
 ```
 
 ### Pattern 4: Top N per crew
 
 ```r
-data |>
-  muster(category) |>
-  roster(desc(score)) |>
+pirate_log |>
+  muster(ship) |>
+  roster(desc(success_rate)) |>
   helm(3) |>
   belay()
 ```
@@ -134,44 +153,52 @@ data |>
 Using the following tables:
 
 ```{r}
-df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
-df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
+missions <- data.frame(
+  ship = c("Black Pearl", "Crimson Cutlass", "Sea Serpent", "Stormcrow"),
+  port = c("Nassau", "Tortuga", "Port Royal", "Kingston")
+)
+
+scores <- data.frame(
+  ship = c("Crimson Cutlass", "Sea Serpent", "Sea Serpent", "Stormcrow"),
+  crew_role = c("Captain", "Gunner", "Navigator", "First Mate"),
+  treasure_grade = c("Gold", "Silver", "Gold", "Bronze")
+)
 ```
 
 ### Port (left join)
 
 ```{r}
-df1 |> port(df2, by = "id")
+pirate_log |> port(missions, by = "ship")
 ```
 
 ### Starboard (right join)
 
 ```{r}
-df1 |> starboard(df2, by = "id")
+pirate_log |> starboard(missions, by = "ship")
 ```
 
 ### Aboard (inner join)
 
 ```{r}
-df1 |> aboard(df2, by = "id")
+pirate_log |> aboard(scores, by = c("ship", "crew_role"))
 ```
 
 ### Armada (full join)
 
 ```{r}
-df1 |> armada(df2, by = "id")
+pirate_log |> armada(scores, by = c("ship", "crew_role"))
 ```
 
 ### Maroon (anti join)
 
 ```{r}
-df1 |> maroon(df2, by = "id")
+pirate_log |> maroon(scores, by = c("ship", "crew_role"))
 ```
 
 ### Allies (semi join)
 
 ```{r}
-df1 |> allies(df2, by = "id")
+pirate_log |> allies(scores, by = c("ship", "crew_role"))
 ```
 
 ## Combining with regular dplyr
@@ -179,12 +206,12 @@ df1 |> allies(df2, by = "id")
 Mix and match! It's all compatible:
 
 ```{r}
-mtcars |>
-  plunder(mpg > 20) |>
-  mutate(kpg = mpg * 1.6) |>  # regular dplyr
-  ransack(mpg, kpg, hp) |>
-  filter(hp > 100) |>          # regular dplyr
-  roster(desc(kpg))
+pirate_log |>
+  plunder(success_rate > 0.6) |>
+  mutate(loot_per_point = loot_kg / success_rate) |>  # regular dplyr
+  ransack(ship, crew_role, loot_per_point) |>
+  filter(loot_per_point > 250) |>          # regular dplyr
+  roster(desc(loot_per_point))
 ```
 
 1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
@@ -213,40 +240,33 @@ If something's not working:
 ## Most common combos
 
 ```{r}
-set.seed(123)
-df <- data.frame(
-  group = c("captain", "crew", "crew", "stowaway", "captain", "crew"),
-  value = c(10.5, 8.7, 6.2, 9.1, 7.4, NA),
-  score = c(98, 85, 91, 76, 88, 82),
-  key_column = c("helm", "galley", NA, "charts", "rigging", "sails"),
-  ugly_name = c("anne", "jack", "mary", "pete", "liz", "sam"),
-  stringsAsFactors = FALSE
-)
+featured_crews <- pirate_log |> helm(6)
+featured_crews
 ```
 
 ```{r}
 # The "I need quick spoils" combo
-df |>
-  muster(group) |>
-  tally_ho(avg = mean(value, na.rm = TRUE), count = n())
+featured_crews |>
+  muster(ship) |>
+  tally_ho(avg_loot = mean(loot_kg), count = n())
 
 # The "show me the fiercest" combo
-df |>
-  plunder(score > 85) |>
-  roster(desc(score)) |>
+featured_crews |>
+  plunder(success_rate > 0.8) |>
+  roster(desc(success_rate)) |>
   helm(3)
 
 # The "scrub the decks" combo
-df |>
+featured_crews |>
   plank() |>
-  plunder(!is.na(key_column)) |>
-  ransack(group, key_column, score)
+  plunder(!is.na(crew_role)) |>
+  ransack(ship, crew_role, loot_kg)
 
 # The "make it gleam" combo
-df |>
-  christen(nice_name = ugly_name) |>
-  polish(formatted = format(value, digits = 2)) |>
-  roster(nice_name)
+featured_crews |>
+  christen(vessel = ship) |>
+  polish(loot_display = paste0(loot_kg, " kg")) |>
+  roster(vessel)
 ```
 
 ---

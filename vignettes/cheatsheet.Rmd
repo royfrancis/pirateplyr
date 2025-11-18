@@ -28,7 +28,7 @@ mtcars |> plunder(mpg > 20, hp > 90)
 
 # Ransack columns (keep only the good loot)
 mtcars |> ransack(mpg, cyl, hp)
-mtcars |> ransack(dplyr::starts_with("d")) # matches 'disp' and 'drat'
+mtcars |> ransack(starts_with("d")) # matches 'disp' and 'drat'
 mtcars |> ransack(-gear)            # everything except gear
 ```
 

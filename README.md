@@ -166,6 +166,18 @@ mtcars |>
 - **Christen smartly:** Rename columns the crew can shout without trippin' over their tongues.
 - **Check the hold:** Drop in `glimpse()` or `head()` between verbs to avoid mutiny.
 
+## Why hoist this flag?
+
+Because data wranglin' ought to feel like a swashbucklin' raid, not a desk job in the Admiralty. Hoist yer own colors in code and savor the look on the captain's face when the report sails in speakin' pure pirate.
+
+## Fit fer the flagship?
+
+Belay that thought, matey—this toolkit be for merriment and mock battles. Keep it handy for side quests and tavern tales, not yer Fortune 500 logbooks.
+
+## Chartin' new waters
+
+Hoist yer own patches! If ye've a sharper sea shanty or slicker syntax, chart a pull request and we'll toast it with a barrel o' rum.
+
 ## Nautical glossary
 
 - **Ahoy**: Standard greeting when the package loads, signalin' friendly intentions.

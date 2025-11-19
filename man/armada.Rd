@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{armada}
 \alias{armada}
-\title{full_join()	armada()}
+\title{Join both ships (full_join)}
 \usage{
 armada(x, y, ...)
 }
@@ -17,5 +17,5 @@ armada(x, y, ...)
 A merged data frame
 }
 \description{
-Bring the whole fleet together - every last bilge rat
+Bring the whole fleet together - every last bilge rat (full_join equivalent)
 }

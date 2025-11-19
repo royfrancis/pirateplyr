@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{maroon}
 \alias{maroon}
-\title{anti_join()	maroon()}
+\title{Join only the marooned (anti_join)}
 \usage{
 maroon(x, y, ...)
 }
@@ -17,5 +17,5 @@ maroon(x, y, ...)
 A data frame with marooned rows
 }
 \description{
-Strand rows with no match on a deserted isle
+Strand rows with no match on a deserted isle (anti_join equivalent)
 }

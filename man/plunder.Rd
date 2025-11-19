@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{plunder}
 \alias{plunder}
-\title{Plunder rows from yer booty}
+\title{Plunder rows from yer booty (filter)}
 \usage{
 plunder(.data, ...)
 }

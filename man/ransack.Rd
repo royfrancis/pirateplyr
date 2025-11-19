@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{ransack}
 \alias{ransack}
-\title{Ransack yer columns}
+\title{Ransack yer columns (select)}
 \usage{
 ransack(.data, ...)
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{yoink}
 \alias{yoink}
-\title{Yoink a shiny column}
+\title{Yoink a shiny column (pull)}
 \usage{
 yoink(.data, var)
 }

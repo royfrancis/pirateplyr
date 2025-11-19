@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{christen}
 \alias{christen}
-\title{Christen yer columns}
+\title{Christen yer columns (rename)}
 \usage{
 christen(.data, ...)
 }

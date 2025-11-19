@@ -2,21 +2,21 @@
 % Please edit documentation in R/pirateplyr.R
 \name{muster}
 \alias{muster}
-\title{Muster the crew}
+\title{Muster the formation (arrange)}
 \usage{
 muster(.data, ...)
 }
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Variables to group by}
+\item{...}{Variables to sort by fer the roll call}
 }
 \value{
-A mustered data frame
+A mustered data frame ready fer inspection
 }
 \description{
-Gather yer data into suspicious pirate mobs (group_by equivalent)
+Call the scallywags to formation, lined up by rank from cap'n to cabin boy! (arrange equivalent)
 }
 \examples{
-mtcars |> muster(cyl) |> tally_ho(avg_mpg = mean(mpg))
+mtcars |> muster(desc(mpg), hp)
 }

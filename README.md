@@ -20,16 +20,16 @@ pak::pak("royfrancis/pirateplyr")
 |------------|-----------------|---------|
 | `filter()` | `plunder()` | Grab the shiny rows, leave the boring barnacles behind |
 | `select()` | `ransack()` | Ransack yer data and keep them columns worth plunderin' |
-| `mutate()` | `polish()` | Shine up yer columns like stolen silverware |
-| `summarise()` | `tally_ho()` | Round up all the scurvy dogs ye got, hope there be enough rum |
-| `arrange()` | `roster()` | Line 'em up to feed the sharks |
-| `group_by()` | `muster()` | Gather yer data into suspicious pirate mobs |
-| `ungroup()` | `belay()` | Dismiss the crew, back to individual sea dogs |
+| `mutate()` | `bewitch()` | Transform yer data with dark column-creatin' magic |
+| `summarise()` | `gist()` | Distill a whole ship's log down to the bloody gist, savvy? |
+| `arrange()` | `muster()` | Call the scallywags to formation, lined up by rank from cap'n to cabin boy! |
+| `group_by()` | `crew()` | Gather the scallywags into their proper gangs |
+| `ungroup()` | `mutiny()` | Break up the crews and let 'em run wild again |
 | `rename()` | `christen()` | Rechristen yer columns with proper seafarin' names |
-| `distinct()` | `plank()` | Make duplicates walk the plank, only unique dogs survive |
+| `distinct()` | `cull()` | Cull the weaklings and toss the duplicate entries to the sharks! |
 | `pull()` | `yoink()` | Snatch a single column right out o' there, it's yers now! |
-| `slice_head()` | `helm()` | Take command of the first *n* rows from the helm |
-| `count()` | `doubloons()` | Count how many doubloons ye got in each treasure chest |
+| `slice_head()` | `behead()` | Take just the first few rows, off with the rest! |
+| `count()` | `roster()` | Take a headcount of yer bilge rats to see how many swabs be in each station! |
 | `left_join()` | `port()` | Join from the port side so the left table stays aboard |
 | `right_join()` | `starboard()` | Join from the starboard side so the right table stays aboard |
 | `inner_join()` | `aboard()` | Only scallywags aboard both ships make the cut |
@@ -55,11 +55,11 @@ mtcars |>
 mtcars |>
   plunder(mpg > 20) |>
   ransack(mpg, cyl, hp) |>
-  polish(kpg = mpg * 1.6) |>
-  roster(desc(mpg))
+  bewitch(kpg = mpg * 1.6) |>
+  muster(desc(mpg))
 ```
 
-### Mustered tallies
+### Crewed tallies
 
 **Old merchant routine:**
 ```r
@@ -75,12 +75,12 @@ mtcars |>
 **New salty stratagem:**
 ```r
 mtcars |>
-  muster(cyl) |>
-  tally_ho(
+  crew(cyl) |>
+  gist(
     avg_mpg = mean(mpg),
     max_hp = max(hp)
   ) |>
-  roster(desc(avg_mpg))
+  muster(desc(avg_mpg))
 ```
 
 ### High-seas analytics
@@ -90,12 +90,12 @@ mtcars |>
 mtcars |>
   plunder(cyl == 4, hp > 90) |>      # Keep only the nimble sloops
   ransack(mpg, hp, wt, qsec) |>      # Stow the vital cargo
-  polish(                            # Shine up fresh calculations
+  bewitch(                           # Conjure fresh calculations
     power_to_weight = hp / wt,
     efficiency_score = mpg * hp / wt
   ) |>
-  roster(desc(efficiency_score)) |>    # Crown the captains
-  helm(5)                            # Take the top five decks
+  muster(desc(efficiency_score)) |>    # Line 'em up by top efficiency
+  behead(5)                          # Spare only the first five decks
 ```
 
 ### Rename the fleet
@@ -110,18 +110,18 @@ mtcars |>
   ransack(miles_per_gallon, horse_power, weight_in_tons)
 ```
 
-### Walk the plank
+### Cull the weaklings
 
 ```r
-# Spot the distinct rigs
+# Spot the unique rigs
 mtcars |>
-  plank(cyl) |>
-  roster(cyl)
+  cull(cyl) |>
+  muster(cyl)
 
-# Count doubloons per crew and rigging
+# Count crew per rig and station
 mtcars |>
-  doubloons(cyl, gear) |>
-  roster(desc(n))
+  roster(cyl, gear) |>
+  muster(desc(n))
 ```
 
 ### Yoink the treasure
@@ -142,27 +142,27 @@ mean(mpg_four)  # Average MPG fer nimble ships
 mtcars |>
   plunder(hp > 100) |>                 # Toss the weak-limbed deckhands
   ransack(mpg, cyl, hp, wt) |>         # Keep only the prized cargo
-  polish(                              # Buff up the booty
+  bewitch(                             # Cast dark column magic
     hp_per_ton = hp / (wt / 2),
     efficiency = mpg / (hp / 100)
   ) |>
-  muster(cyl) |>                       # Muster by cannon count
-  tally_ho(
+  crew(cyl) |>                         # Crew up by cannon count
+  gist(
     avg_hp = mean(hp),
     avg_mpg = mean(mpg),
     avg_efficiency = mean(efficiency),
     crew = n()
   ) |>
-  belay() |>                           # Dismiss the muster
-  roster(desc(avg_efficiency)) |>        # Crown the sharpest crews
-  helm(10)                             # Command the top ten decks
+  mutiny() |>                          # Let the gangs scatter
+  muster(desc(avg_efficiency)) |>        # Rank the sharpest crews
+  behead(10)                           # Spare just the first ten decks
 ```
 
 ## Tips fer smooth sailin'
 
 - **Pipe like a captain:** Chain verbs with `|>` or `%>%` and keep the current hoisted.
-- **Muster before tallying:** `muster()` before `tally_ho()` keeps yer squads tidy.
-- **Belay when finished:** `belay()` after summaries so future verbs don't stay grouped.
+- **Crew before distillin':** `crew()` before `gist()` keeps yer gangs tidy.
+- **Mutiny when finished:** `mutiny()` after summaries so future verbs don't stay grouped.
 - **Christen smartly:** Rename columns the crew can shout without trippin' over their tongues.
 - **Check the hold:** Drop in `glimpse()` or `head()` between verbs to avoid mutiny.
 
@@ -172,7 +172,7 @@ Because data wranglin' ought to feel like a swashbucklin' raid, not a desk job i
 
 ## Fit fer the flagship?
 
-Belay that thought, matey—this toolkit be for merriment and mock battles. Keep it handy for side quests and tavern tales, not yer Fortune 500 logbooks.
+Mutiny not fer the faint of heart—this toolkit be for merriment and mock battles. Keep it handy for side quests and tavern tales, not yer Fortune 500 logbooks.
 
 ## Chartin' new waters
 
@@ -181,10 +181,13 @@ Hoist yer own patches! If ye've a sharper sea shanty or slicker syntax, chart a 
 ## Nautical glossary
 
 - **Ahoy**: Standard greeting when the package loads, signalin' friendly intentions.
-- **Belay**: Stop what ye were doin' and break the formation.
-- **Doubloons**: Hard-earned counts of booty.
-- **Helm**: Where the captain stands to steer the data ship.
-- **Muster**: Roll call fer the crew before a raid.
+- **Mutiny**: Smash the formation and let the crew run free.
+- **Roster**: The headcount of bilge rats by station.
+- **Behead**: Keep only the first few rows; the rest walk the plank.
+- **Crew**: Roll call fer the scallywags before a raid.
+- **Muster**: Call the scallywags to formation by rank.
+- **Gist**: The bloody essence of yer ship's log.
+- **Cull**: Cull the weaklings and toss the duplicate entries to the sharks!
 - **Plunder**: Seize precious rows without remorse.
 - **Yoink**: Snatch treasure and hide it in yer pocket.
 

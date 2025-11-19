@@ -7,7 +7,7 @@ Authors@R: c(
 Maintainer: Roy Francis <roy.m.francis@outlook.com>
 Description: `pirateplyr` be an alternative syntax for `dplyr` that trades 
     landlubber commands fer pirate jargon. Hoist verbs like `plunder()`, 
-    `muster()`, and `tally_ho()` while keepin' full tidyverse compatibility.
+    `crew()`, and `gist()` while keepin' full tidyverse compatibility.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

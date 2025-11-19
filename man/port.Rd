@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{port}
 \alias{port}
-\title{left_join()	port()}
+\title{Join from port side (left_join)}
 \usage{
 port(x, y, ...)
 }
@@ -17,7 +17,7 @@ port(x, y, ...)
 A merged data frame
 }
 \description{
-Join from port side - all yer left table stays aboard
+Join from port side - all yer left table stays aboard (left_join equivalent)
 }
 \examples{
 df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))

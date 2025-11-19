@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{ahoy}
 \alias{ahoy}
-\title{Ahoy matey}
+\title{Ahoy matey (data frame passthrough)}
 \usage{
 ahoy(.data)
 }

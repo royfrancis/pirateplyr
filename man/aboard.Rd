@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{aboard}
 \alias{aboard}
-\title{inner_join()	aboard()}
+\title{Join only the loyal scallywags (inner_join)}
 \usage{
 aboard(x, y, ...)
 }
@@ -17,5 +17,5 @@ aboard(x, y, ...)
 A merged data frame
 }
 \description{
-Only scallywags aboard both ships make the cut
+Only scallywags aboard both ships make the cut (inner_join equivalent)
 }

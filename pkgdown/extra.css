@@ -1,6 +1,6 @@
 /* Muted pirate-inspired dark theme */
 body {
-  background-color: #1a2430;
+  background-color: #303944;
   color: #f4f1e8;
 }
 
@@ -43,7 +43,24 @@ a:focus {
 }
 
 footer {
-  background-color: #1d252f;
+  background-color: #303944;
   color: #d9cfba;
   border-top: 1px solid #2f5062;
+}
+
+table,
+.table {
+  --bs-table-bg: transparent !important;
+  --bs-table-striped-bg: rgba(244, 241, 232, 0.06) !important;
+  --bs-table-hover-bg: rgba(244, 241, 232, 0.08) !important;
+  --bs-table-border-color: rgba(244, 241, 232, 0.2) !important;
+  background-color: transparent !important;
+}
+
+.table thead,
+.table tbody,
+.table tr,
+.table th,
+.table td {
+  background-color: transparent !important;
 }

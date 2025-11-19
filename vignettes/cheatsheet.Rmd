@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 
 **Remember**: This be dplyr with a Jolly Roger. Everything that works in dplyr sails here too!
 
-*Keep plunderin' yer data fer gold, matey!* 🦜💰
+*May yer cannons fire true and yer data never sink! Arrr!* 🦜💰
 
 ### Prepare the logbook
 
@@ -38,7 +38,7 @@ pirate_log <- data.frame(
 We'll use `pirate_log`, a synthetic log of 30 voyages, for every example below.
 
 ```{r}
-pirate_log |> helm(5)
+pirate_log |> behead(5)
 ```
 
 ### Data filtering and selection
@@ -56,7 +56,7 @@ pirate_log |> ransack(-success_rate)      # everything except success_rate
 ### Data transformation
 
 ```{r}
-pirate_log |> polish(
+pirate_log |> bewitch(
   loot_crates = round(loot_kg / 25, 1),
   elite_mission = success_rate >= 0.85,
   loot_z = as.numeric(scale(loot_kg))
@@ -73,66 +73,66 @@ pirate_log |> christen(
 
 ```{r}
 # Order the crew
-pirate_log |> roster(loot_kg)                 # ascending haul
-pirate_log |> roster(desc(loot_kg))           # descending haul
-pirate_log |> roster(ship, desc(success_rate)) # ship then best success
+pirate_log |> muster(loot_kg)                 # ascending haul
+pirate_log |> muster(desc(loot_kg))           # descending haul
+pirate_log |> muster(ship, desc(success_rate)) # ship then best success
 ```
 
 ### Grouping and summarizing
 
 ```{r}
-pirate_log |> muster(ship)
+pirate_log |> crew(ship)
 
-pirate_log |> tally_ho(
+pirate_log |> gist(
   avg_loot = mean(loot_kg),
   missions = n(),
   top_success = max(success_rate)
 )
 
 pirate_log |>
-  muster(ship) |>
-  tally_ho(avg_success = mean(success_rate), loot_total = sum(loot_kg)) |>
-  belay()  # ungroup when done
+  crew(ship) |>
+  gist(avg_success = mean(success_rate), loot_total = sum(loot_kg)) |>
+  mutiny()  # let the gangs scatter when done
 ```
 
 ### Data inspection
 
 ```{r}
-pirate_log |> plank(ship)  # Remove duplicate ship entries
-pirate_log |> doubloons(ship)  # Count doubloons per ship
-pirate_log |> doubloons(ship, crew_role)  # Count by ship and role
-pirate_log |> helm(5)  # Take command of the first 5 rows
+pirate_log |> cull(ship)  # Cull duplicate ship entries before tallying
+pirate_log |> roster(ship)  # Count crew per ship
+pirate_log |> roster(ship, crew_role)  # Count by ship and role
+pirate_log |> behead(5)  # Spare only the first 5 rows
 top_loot <- pirate_log |> yoink(loot_kg)  # Yoink the loot column
 ```
 
 ## Common voyages that slap
 
-### Pattern 1: Plunder, polish, roster
+### Pattern 1: Plunder, bewitch, muster
 
 ```r
 pirate_log |>
   plunder(success_rate > 0.7) |>
-  polish(loot_rank = dense_rank(desc(loot_kg))) |>
-  roster(desc(loot_rank))
+  bewitch(loot_rank = dense_rank(desc(loot_kg))) |>
+  muster(desc(loot_rank))
 ```
 
-### Pattern 2: Muster the fleet
+### Pattern 2: Crew the fleet
 
 ```r
 pirate_log |>
-  muster(ship) |>
-  tally_ho(
+  crew(ship) |>
+  gist(
     avg_loot = mean(loot_kg),
     missions = n()
   ) |>
-  roster(desc(avg_loot))
+  muster(desc(avg_loot))
 ```
 
 ### Pattern 3: Scrub the deck
 
 ```r
 pirate_log |>
-  plank() |>
+  cull() |>
   plunder(!is.na(success_rate)) |>
   ransack(ship, crew_role, loot_kg) |>
   christen(vessel = ship)
@@ -142,10 +142,10 @@ pirate_log |>
 
 ```r
 pirate_log |>
-  muster(ship) |>
-  roster(desc(success_rate)) |>
-  helm(3) |>
-  belay()
+  crew(ship) |>
+  muster(desc(success_rate)) |>
+  behead(3) |>
+  mutiny()
 ```
 
 ## Banding together: Joins
@@ -211,21 +211,21 @@ pirate_log |>
   mutate(loot_per_point = loot_kg / success_rate) |>  # regular dplyr
   ransack(ship, crew_role, loot_per_point) |>
   filter(loot_per_point > 250) |>          # regular dplyr
-  roster(desc(loot_per_point))
+  muster(desc(loot_per_point))
 ```
 
 1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
 2. **Ransack early**: Select the treasure first for faster voyages.
-3. **Muster smartly**: Group before tallying.
-4. **Belay after duty**: Ungroup once the crew's report is logged.
+3. **Crew smartly**: Group before tallying.
+4. **Mutiny after duty**: Ungroup once the crew's report is logged.
 5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
 
 ## Pro Tips
 
 1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
 2. **Ransack early**: Select the treasure first for faster voyages.
-3. **Muster smartly**: Group before tallying.
-4. **Belay after duty**: Ungroup once the crew's report is logged.
+3. **Crew smartly**: Group before tallying.
+4. **Mutiny after duty**: Ungroup once the crew's report is logged.
 5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
 
 ## Debugging tips
@@ -240,33 +240,33 @@ If something's not working:
 ## Most common combos
 
 ```{r}
-featured_crews <- pirate_log |> helm(6)
+featured_crews <- pirate_log |> behead(6)
 featured_crews
 ```
 
 ```{r}
 # The "I need quick spoils" combo
 featured_crews |>
-  muster(ship) |>
-  tally_ho(avg_loot = mean(loot_kg), count = n())
+  crew(ship) |>
+  gist(avg_loot = mean(loot_kg), count = n())
 
 # The "show me the fiercest" combo
 featured_crews |>
   plunder(success_rate > 0.8) |>
-  roster(desc(success_rate)) |>
-  helm(3)
+  muster(desc(success_rate)) |>
+  behead(3)
 
 # The "scrub the decks" combo
 featured_crews |>
-  plank() |>
+  cull() |>
   plunder(!is.na(crew_role)) |>
   ransack(ship, crew_role, loot_kg)
 
 # The "make it gleam" combo
 featured_crews |>
   christen(vessel = ship) |>
-  polish(loot_display = paste0(loot_kg, " kg")) |>
-  roster(vessel)
+  bewitch(loot_display = paste0(loot_kg, " kg")) |>
+  muster(vessel)
 ```
 
 ---

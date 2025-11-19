@@ -2,21 +2,21 @@
 % Please edit documentation in R/pirateplyr.R
 \name{roster}
 \alias{roster}
-\title{Roster yer crew}
+\title{Roster the headcount (count)}
 \usage{
 roster(.data, ...)
 }
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Variables to sort by}
+\item{...}{Variables to count by fer the roll call}
 }
 \value{
-A rostered data frame
+A data frame with tallied deckhands
 }
 \description{
-Line 'em up to feed the sharks (arrange equivalent)
+Take a headcount of yer bilge rats to see how many swabs be in each station! (count equivalent)
 }
 \examples{
-mtcars |> roster(desc(mpg), hp)
+mtcars |> roster(cyl, gear)
 }

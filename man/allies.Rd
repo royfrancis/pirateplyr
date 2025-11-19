@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{allies}
 \alias{allies}
-\title{semi_join()	allies()}
+\title{Join only the allies (semi_join)}
 \usage{
 allies(x, y, ...)
 }
@@ -17,5 +17,5 @@ allies(x, y, ...)
 A data frame with allied rows
 }
 \description{
-Keep rows that have allies in the other ship
+Keep rows that have allies in the other ship (semi_join equivalent)
 }

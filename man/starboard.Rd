@@ -2,7 +2,7 @@
 % Please edit documentation in R/pirateplyr.R
 \name{starboard}
 \alias{starboard}
-\title{right_join()	starboard()}
+\title{Join from starboard side (right_join)}
 \usage{
 starboard(x, y, ...)
 }
@@ -17,5 +17,5 @@ starboard(x, y, ...)
 A merged data frame
 }
 \description{
-Join from starboard - all yer right table stays aboard
+Join from starboard - all yer right table stays aboard (right_join equivalent)
 }

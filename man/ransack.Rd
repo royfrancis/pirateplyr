@@ -9,7 +9,7 @@ ransack(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Columns to keep in the haul}
+\item{...}{Columns to keep in the haul. Any tidyselect helper works.}
 }
 \value{
 A data frame with loot-worthy columns
@@ -20,3 +20,15 @@ Ransack yer data and keep them columns worth plunderin' (select equivalent)
 \examples{
 mtcars |> ransack(mpg, cyl, hp)
 }
+\seealso{
+\code{\link[dplyr:select]{dplyr::select()}}
+
+Other column verbs: 
+\code{\link{bewitch}()},
+\code{\link{christen}()},
+\code{\link{christen_with}()},
+\code{\link{restow}()},
+\code{\link{spyglass}()},
+\code{\link{yoink}()}
+}
+\concept{column verbs}

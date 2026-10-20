@@ -1,7 +1,11 @@
-^genzplyr\.Rproj$
+^pirateplyr\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
 ^\.github$
+^\.claude$
+^\.\.Rcheck$
+^\.DS_Store$
+^index\.md$

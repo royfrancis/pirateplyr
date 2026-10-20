@@ -11,7 +11,7 @@ maroon(x, y, ...)
 
 \item{y}{A data frame or tibble}
 
-\item{...}{Other arguments passed to anti_join()}
+\item{...}{Other arguments (e.g. \code{by}) passed on to \code{\link[dplyr:filter-joins]{dplyr::anti_join()}}}
 }
 \value{
 A data frame with marooned rows
@@ -19,3 +19,20 @@ A data frame with marooned rows
 \description{
 Strand rows with no match on a deserted isle (anti_join equivalent)
 }
+\examples{
+df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
+df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
+df1 |> maroon(df2, by = "id")
+}
+\seealso{
+\code{\link[dplyr:filter-joins]{dplyr::anti_join()}}
+
+Other join verbs: 
+\code{\link{aboard}()},
+\code{\link{allies}()},
+\code{\link{armada}()},
+\code{\link{broadside}()},
+\code{\link{port}()},
+\code{\link{starboard}()}
+}
+\concept{join verbs}

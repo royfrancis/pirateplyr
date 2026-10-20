@@ -1,20 +1,21 @@
 ---
 title: "pirateplyr Cheat Sheet 🏴‍☠️⚓️"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{pirateplyr Cheat Sheet 🏴‍☠️⚓️}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
+```{r}
+#| include: false
+
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
 ```
 
-# Welcome Aboard
+## Welcome Aboard
 
 **Remember**: This be dplyr with a Jolly Roger. Everything that works in dplyr sails here too!
 
@@ -28,8 +29,16 @@ library(dplyr)
 
 set.seed(1726)
 pirate_log <- data.frame(
-  ship = sample(c("Black Pearl", "Crimson Cutlass", "Stormcrow", "Sea Serpent"), 30, replace = TRUE),
-  crew_role = sample(c("Captain", "First Mate", "Gunner", "Navigator", "Deckhand"), 30, replace = TRUE),
+  ship = sample(
+    c("Black Pearl", "Crimson Cutlass", "Stormcrow", "Sea Serpent"),
+    30,
+    replace = TRUE
+  ),
+  crew_role = sample(
+    c("Captain", "First Mate", "Gunner", "Navigator", "Deckhand"),
+    30,
+    replace = TRUE
+  ),
   loot_kg = sample(30:450, 30, replace = TRUE),
   success_rate = round(runif(30, 0.45, 0.98), 2)
 )
@@ -50,31 +59,33 @@ pirate_log |> plunder(success_rate > 0.75, loot_kg > 200)
 # Ransack columns (keep only the good loot)
 pirate_log |> ransack(ship, crew_role, loot_kg)
 pirate_log |> ransack(starts_with("s")) # matches 'ship' and 'success_rate'
-pirate_log |> ransack(-success_rate)      # everything except success_rate
+pirate_log |> ransack(-success_rate) # everything except success_rate
 ```
 
 ### Data transformation
 
 ```{r}
-pirate_log |> bewitch(
-  loot_crates = round(loot_kg / 25, 1),
-  elite_mission = success_rate >= 0.85,
-  loot_z = as.numeric(scale(loot_kg))
-)
+pirate_log |>
+  bewitch(
+    loot_crates = round(loot_kg / 25, 1),
+    elite_mission = success_rate >= 0.85,
+    loot_z = as.numeric(scale(loot_kg))
+  )
 
-pirate_log |> christen(
-  vessel = ship,
-  role = crew_role,
-  haul_kg = loot_kg
-)
+pirate_log |>
+  christen(
+    vessel = ship,
+    role = crew_role,
+    haul_kg = loot_kg
+  )
 ```
 
 ### Sorting and arrangement
 
 ```{r}
 # Order the crew
-pirate_log |> muster(loot_kg)                 # ascending haul
-pirate_log |> muster(desc(loot_kg))           # descending haul
+pirate_log |> muster(loot_kg) # ascending haul
+pirate_log |> muster(desc(loot_kg)) # descending haul
 pirate_log |> muster(ship, desc(success_rate)) # ship then best success
 ```
 
@@ -83,26 +94,86 @@ pirate_log |> muster(ship, desc(success_rate)) # ship then best success
 ```{r}
 pirate_log |> crew(ship)
 
-pirate_log |> gist(
-  avg_loot = mean(loot_kg),
-  missions = n(),
-  top_success = max(success_rate)
-)
+pirate_log |>
+  gist(
+    avg_loot = mean(loot_kg),
+    missions = n(),
+    top_success = max(success_rate)
+  )
 
 pirate_log |>
   crew(ship) |>
   gist(avg_success = mean(success_rate), loot_total = sum(loot_kg)) |>
-  mutiny()  # let the gangs scatter when done
+  mutiny() # let the gangs scatter when done
 ```
 
 ### Data inspection
 
 ```{r}
-pirate_log |> cull(ship)  # Cull duplicate ship entries before tallying
-pirate_log |> roster(ship)  # Count crew per ship
-pirate_log |> roster(ship, crew_role)  # Count by ship and role
-pirate_log |> behead(5)  # Spare only the first 5 rows
-top_loot <- pirate_log |> yoink(loot_kg)  # Yoink the loot column
+pirate_log |> cull(ship) # Cull duplicate ship entries before tallying
+pirate_log |> roster(ship) # Count crew per ship
+pirate_log |> roster(ship, crew_role) # Count by ship and role
+pirate_log |> behead(5) # Spare only the first 5 rows
+top_loot <- pirate_log |> yoink(loot_kg) # Yoink the loot column
+pirate_log |> yoink() # No column named? Ye get the last one, like pull()
+pirate_log |> yoink(loot_kg, name = ship) # Name the vector by ship
+pirate_log |> spyglass() # Peer at every column
+```
+
+### Slicing rows
+
+```{r}
+pirate_log |> behead(3) # First three rows
+pirate_log |> behead(prop = 0.1) # First tenth of the rows
+pirate_log |> stern(3) # Last three rows
+pirate_log |> captain(order_by = loot_kg, n = 3) # Three biggest hauls
+pirate_log |> swabbie(order_by = loot_kg, n = 3) # Three smallest hauls
+pirate_log |> cleave(1:3) # Rows by position
+pirate_log |> pressgang(n = 3) # Three random rows
+```
+
+### Rearranging and renaming columns
+
+```{r}
+pirate_log |> restow(loot_kg, .before = ship) # Move a column
+pirate_log |> christen_with(toupper) # Rename every column with a function
+pirate_log |> christen_with(toupper, starts_with("s")) # ...or just some of them
+```
+
+### Row by row, and many rows per crew
+
+```{r}
+pirate_log |>
+  behead(5) |>
+  rowboat() |> # Each row works alone
+  bewitch(best = max(loot_kg, success_rate * 100))
+
+pirate_log |>
+  crew(ship) |>
+  overhaul(loot_range = range(loot_kg)) # Two rows per ship, like reframe()
+```
+
+### More headcounts
+
+```{r}
+pirate_log |> crew(ship) |> rollcall() # Count within crews already formed
+pirate_log |> add_roster(ship) |> behead(5) # Stamp every row with its ship count
+pirate_log |> crew(ship) |> add_rollcall() |> mutiny() |> behead(5)
+```
+
+### Lashing and braiding
+
+```{r}
+voyage_a <- pirate_log |> behead(2)
+voyage_b <- pirate_log |> stern(2)
+
+lash(voyage_a, voyage_b) # Stack rows
+lash(first = voyage_a, second = voyage_b, .id = "leg") # ...and remember where each came from
+
+braid(
+  voyage_a |> ransack(ship),
+  voyage_a |> ransack(loot_kg)
+) # Place columns side by side
 ```
 
 ## Common voyages that slap
@@ -113,7 +184,7 @@ top_loot <- pirate_log |> yoink(loot_kg)  # Yoink the loot column
 pirate_log |>
   plunder(success_rate > 0.7) |>
   bewitch(loot_rank = dense_rank(desc(loot_kg))) |>
-  muster(desc(loot_rank))
+  muster(loot_rank)
 ```
 
 ### Pattern 2: Crew the fleet
@@ -201,6 +272,12 @@ pirate_log |> maroon(scores, by = c("ship", "crew_role"))
 pirate_log |> allies(scores, by = c("ship", "crew_role"))
 ```
 
+### Broadside (cross join)
+
+```{r}
+missions |> broadside(data.frame(cannon = 1:2))
+```
+
 ## Combining with regular dplyr
 
 Mix and match! It's all compatible:
@@ -208,17 +285,13 @@ Mix and match! It's all compatible:
 ```{r}
 pirate_log |>
   plunder(success_rate > 0.6) |>
-  mutate(loot_per_point = loot_kg / success_rate) |>  # regular dplyr
+  mutate(loot_per_point = loot_kg / success_rate) |> # regular dplyr
   ransack(ship, crew_role, loot_per_point) |>
-  filter(loot_per_point > 250) |>          # regular dplyr
+  filter(loot_per_point > 250) |> # regular dplyr
   muster(desc(loot_per_point))
 ```
 
-1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
-2. **Ransack early**: Select the treasure first for faster voyages.
-3. **Crew smartly**: Group before tallying.
-4. **Mutiny after duty**: Ungroup once the crew's report is logged.
-5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
+Attachin' pirateplyr also attaches dplyr, so every dplyr verb and helper (`n()`, `desc()`, `across()`, `case_when()`, ...) be ready without another `library()` call. Extra dplyr arguments such as `.by`, `.keep`, `.keep_all`, `by` and `suffix` pass straight through the pirate verbs.
 
 ## Pro Tips
 

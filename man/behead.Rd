@@ -4,12 +4,16 @@
 \alias{behead}
 \title{Behead the first rows (slice_head)}
 \usage{
-behead(.data, n = 6)
+behead(.data, n = 6, ..., prop)
 }
 \arguments{
 \item{.data}{A data frame or tibble}
 
 \item{n}{Number of rows to keep before ye behead the rest}
+
+\item{...}{Other arguments (e.g. \code{by}) passed on to \code{\link[dplyr:slice]{dplyr::slice_head()}}}
+
+\item{prop}{Proportion of rows to keep, instead of \code{n}}
 }
 \value{
 A headless data frame holdin' only the spared rows
@@ -17,6 +21,25 @@ A headless data frame holdin' only the spared rows
 \description{
 Take just the first few rows, off with the rest! (slice_head equivalent)
 }
+\details{
+Unlike \code{\link[dplyr:slice]{dplyr::slice_head()}}, which keeps one row by default, \code{behead()}
+keeps six, like \code{\link[=head]{head()}}.
+}
 \examples{
 mtcars |> behead(5)
+mtcars |> behead(prop = 0.1)
 }
+\seealso{
+\code{\link[dplyr:slice]{dplyr::slice_head()}}
+
+Other row verbs: 
+\code{\link{captain}()},
+\code{\link{cleave}()},
+\code{\link{cull}()},
+\code{\link{muster}()},
+\code{\link{plunder}()},
+\code{\link{pressgang}()},
+\code{\link{stern}()},
+\code{\link{swabbie}()}
+}
+\concept{row verbs}

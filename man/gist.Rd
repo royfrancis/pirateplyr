@@ -9,7 +9,8 @@ gist(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Name-value pairs of summary expressions}
+\item{...}{Name-value pairs of summary expressions. Other arguments (e.g.
+\code{.by}, \code{.groups}) are passed on to \code{\link[dplyr:summarise]{dplyr::summarise()}}.}
 }
 \value{
 A data frame with yer distilled gist
@@ -20,3 +21,13 @@ Distill a whole ship's log down to the bloody gist, savvy? (summarise equivalent
 \examples{
 mtcars |> gist(avg_mpg = mean(mpg), max_hp = max(hp))
 }
+\seealso{
+\code{\link[dplyr:summarise]{dplyr::summarise()}}
+
+Other group verbs: 
+\code{\link{crew}()},
+\code{\link{mutiny}()},
+\code{\link{overhaul}()},
+\code{\link{rowboat}()}
+}
+\concept{group verbs}

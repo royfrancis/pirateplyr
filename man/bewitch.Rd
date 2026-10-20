@@ -9,7 +9,9 @@ bewitch(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Name-value pairs of expressions fer bewitchin'}
+\item{...}{Name-value pairs of expressions fer bewitchin'. Other arguments
+(e.g. \code{.by}, \code{.keep}) are passed on to \code{\link[dplyr:mutate]{dplyr::mutate()}}; use
+\code{.keep = "none"} fer a \code{transmute()}.}
 }
 \value{
 A data frame with enchanted columns
@@ -20,3 +22,15 @@ Transform yer data with dark column-creatin' magic (mutate equivalent)
 \examples{
 mtcars |> bewitch(mpg_squared = mpg^2, high_hp = hp > 150)
 }
+\seealso{
+\code{\link[dplyr:mutate]{dplyr::mutate()}}
+
+Other column verbs: 
+\code{\link{christen}()},
+\code{\link{christen_with}()},
+\code{\link{ransack}()},
+\code{\link{restow}()},
+\code{\link{spyglass}()},
+\code{\link{yoink}()}
+}
+\concept{column verbs}

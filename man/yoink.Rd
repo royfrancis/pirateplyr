@@ -4,12 +4,17 @@
 \alias{yoink}
 \title{Yoink a shiny column (pull)}
 \usage{
-yoink(.data, var)
+yoink(.data, var = -1, name = NULL, ...)
 }
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{var}{Column to snatch}
+\item{var}{Column to snatch, as a name or a position. Defaults to the
+last column, like \code{\link[dplyr:pull]{dplyr::pull()}}.}
+
+\item{name}{Optional column to use as names fer the snatched vector}
+
+\item{...}{Other arguments passed on to \code{\link[dplyr:pull]{dplyr::pull()}}}
 }
 \value{
 A vector of loot
@@ -19,4 +24,18 @@ Snatch a single column right out o' there - it be yers now! (pull equivalent)
 }
 \examples{
 mtcars |> yoink(mpg)
+mtcars |> yoink()
+mtcars |> yoink(mpg, name = cyl)
 }
+\seealso{
+\code{\link[dplyr:pull]{dplyr::pull()}}
+
+Other column verbs: 
+\code{\link{bewitch}()},
+\code{\link{christen}()},
+\code{\link{christen_with}()},
+\code{\link{ransack}()},
+\code{\link{restow}()},
+\code{\link{spyglass}()}
+}
+\concept{column verbs}

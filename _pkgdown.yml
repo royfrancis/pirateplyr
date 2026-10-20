@@ -2,21 +2,84 @@ url: https://royfrancis.github.io/pirateplyr/
 template:
   bootstrap: 5
   bslib:
-    bg: "#1a2430"
-    fg: "#f4f1e8"
-    primary: "#c3a35d"
-    secondary: "#2f5062"
-    success: "#4d8d7a"
-    warning: "#c57a3f"
-    danger: "#8a3b36"
-    info: "#507a9e"
-    link-color: "#c3a35d"
+    # palette taken from the logo: night sea, steel blue, doubloon gold, parchment
+    bg: "#0e1d31"
+    fg: "#f1e7cf"
+    primary: "#f2b632"
+    secondary: "#1f4a6e"
+    success: "#4fb08c"
+    warning: "#d98b3a"
+    danger: "#c4474d"
+    info: "#5b9bc4"
+    link-color: "#f2b632"
+    link-hover-color: "#ffd877"
+    code-color: "#f6d98a"
+    border-color: "#1f4a6e"
     base_font:
       google: "Fira Sans"
     heading_font:
       google: "Pirata One"
+    code_font:
+      google: "Fira Code"
   assets:
     - pkgdown/extra.css
+
+reference:
+  - title: Rows
+    desc: Pick, order and dedupe rows
+    contents:
+      - plunder
+      - muster
+      - cull
+      - behead
+      - stern
+      - captain
+      - swabbie
+      - pressgang
+      - cleave
+  - title: Columns
+    desc: Pick, create, rename and reorder columns
+    contents:
+      - ransack
+      - bewitch
+      - christen
+      - christen_with
+      - restow
+      - yoink
+      - spyglass
+  - title: Groups and summaries
+    desc: Crew yer data and distill it
+    contents:
+      - crew
+      - mutiny
+      - gist
+      - overhaul
+      - rowboat
+  - title: Counting
+    desc: Take a headcount
+    contents:
+      - roster
+      - rollcall
+      - add_roster
+      - add_rollcall
+  - title: Binding
+    desc: Lash data frames together
+    contents:
+      - lash
+      - braid
+  - title: Joins
+    desc: Bring two ships together
+    contents:
+      - port
+      - starboard
+      - aboard
+      - armada
+      - maroon
+      - allies
+      - broadside
+  - title: Other
+    contents:
+      - ahoy
 
 navbar:
   left:
@@ -26,3 +89,5 @@ navbar:
       menu:
       - text: "pirateplyr Cheat Sheet 🏴‍☠️⚓️"
         href: articles/cheatsheet.html
+    - text: Ship's Log
+      href: news/index.html

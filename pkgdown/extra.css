@@ -1,66 +1,692 @@
-/* Muted pirate-inspired dark theme */
+/* pirateplyr pkgdown theme: moonlit sea, gold doubloons and ship's-log parchment.
+   Palette is drawn from the hex logo (navy hull, steel blue stripes, gold trim).
+   Base colours and fonts live in _pkgdown.yml (template.bslib); this file adds
+   the decoration. Only plain CSS, no extra assets. */
+
+:root {
+  --pp-abyss: #08111d;
+  --pp-night: #0e1d31;
+  --pp-deep: #14304d;
+  --pp-tide: #1f4a6e;
+  --pp-foam: #9bbdd1;
+  --pp-parchment: #f1e7cf;
+  --pp-gold: #f2b632;
+  --pp-gold-bright: #ffd877;
+  --pp-gold-dim: #b98b3e;
+  --pp-rope-a: #c9a35a;
+  --pp-rope-b: #7d5a24;
+  --pp-heading-font: "Pirata One", "Palatino Linotype", Palatino, serif;
+  --pp-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 Q15 0 30 7 T60 7 T90 7 T120 7' fill='none' stroke='%231f4a6e' stroke-width='2.5'/%3E%3C/svg%3E");
+  scrollbar-color: var(--pp-tide) var(--pp-abyss);
+}
+
+/* ---- Page ---------------------------------------------------------------- */
+
 body {
-  background-color: #303944;
-  color: #f4f1e8;
+  background-color: var(--pp-night);
+  background-image:
+    radial-gradient(900px 420px at 88% -60px, rgba(242, 182, 50, 0.12), transparent 70%),
+    linear-gradient(180deg, #0f2038 0%, var(--pp-night) 38%, #0a1626 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--pp-parchment);
 }
 
-.navbar {
-  background-color: #1f2f40 !important;
-  border-bottom: 1px solid #2f5062;
+::selection {
+  background: var(--pp-gold);
+  color: var(--pp-abyss);
 }
 
-.navbar .navbar-brand,
-.navbar-nav .nav-link,
-.dropdown-item {
-  color: #f4f1e8 !important;
+:focus-visible {
+  outline: 2px solid var(--pp-gold);
+  outline-offset: 2px;
 }
 
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link:focus,
-.dropdown-item:hover,
-.dropdown-item:focus {
-  color: #c3a35d !important;
+a {
+  color: var(--pp-gold);
+  text-decoration-color: rgba(242, 182, 50, 0.45);
+  text-underline-offset: 0.18em;
 }
 
-.btn-primary,
-.btn-primary:hover,
-.btn-primary:focus {
-  background-color: #c3a35d;
-  border-color: #c3a35d;
-  color: #1a2430;
-}
-
-pre,
-code {
-  background-color: #cbc9c3;
-  color: #1f2f40;
-}
-
-a,
 a:hover,
 a:focus {
-  color: #c3a35d;
+  color: var(--pp-gold-bright);
+  text-decoration-color: var(--pp-gold-bright);
 }
 
-footer {
-  background-color: #303944;
-  color: #d9cfba;
-  border-top: 1px solid #2f5062;
+hr {
+  border: 0;
+  height: 2px;
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, var(--pp-gold-dim), transparent);
 }
+
+/* ---- Navbar -------------------------------------------------------------- */
+
+.navbar.bg-light {
+  --bs-navbar-color: var(--pp-parchment);
+  --bs-navbar-hover-color: var(--pp-gold-bright);
+  --bs-navbar-active-color: var(--pp-gold);
+  --bs-navbar-brand-color: var(--pp-gold);
+  --bs-navbar-brand-hover-color: var(--pp-gold-bright);
+  --bs-navbar-toggler-border-color: rgba(242, 182, 50, 0.55);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23f2b632' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  background-color: rgba(8, 17, 29, 0.94) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(242, 182, 50, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* a rope hangs under the navbar */
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 5px;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, var(--pp-rope-a) 0 4px, var(--pp-rope-b) 4px 8px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-brand {
+  font-family: var(--pp-heading-font);
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.navbar .nav-link {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active,
+.navbar .nav-link.show {
+  color: var(--pp-gold-bright);
+}
+
+.navbar .text-muted {
+  color: var(--pp-foam) !important;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--pp-abyss);
+  --bs-dropdown-border-color: rgba(242, 182, 50, 0.45);
+  --bs-dropdown-link-color: var(--pp-parchment);
+  --bs-dropdown-link-hover-color: var(--pp-gold-bright);
+  --bs-dropdown-link-hover-bg: rgba(242, 182, 50, 0.12);
+  --bs-dropdown-link-active-color: var(--pp-abyss);
+  --bs-dropdown-link-active-bg: var(--pp-gold);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.navbar .form-control {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(155, 189, 209, 0.35);
+  border-radius: 999px;
+  color: var(--pp-parchment);
+  padding-left: 1rem;
+}
+
+.navbar .form-control::placeholder {
+  color: var(--pp-foam);
+  opacity: 0.85;
+}
+
+.navbar .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--pp-gold);
+  box-shadow: 0 0 0 0.2rem rgba(242, 182, 50, 0.25);
+  color: var(--pp-parchment);
+}
+
+/* search results */
+.algolia-autocomplete .aa-dropdown-menu {
+  background-color: var(--pp-abyss);
+  border: 1px solid rgba(242, 182, 50, 0.45);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  color: var(--pp-parchment);
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion {
+  color: var(--pp-parchment);
+}
+
+/* pkgdown styles `.aa-dropdown-menu .aa-suggestion:hover` (0,4,0) */
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion:hover,
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion.aa-cursor {
+  background-color: rgba(242, 182, 50, 0.14);
+  color: var(--pp-gold-bright);
+}
+
+.algolia-autocomplete .aa-dropdown-menu .aa-suggestion .search-details {
+  color: var(--pp-gold);
+}
+
+mark,
+.mark {
+  background-color: rgba(242, 182, 50, 0.35);
+  color: var(--pp-parchment);
+  border-radius: 3px;
+  padding: 0 0.15em;
+}
+
+/* ---- Headings ------------------------------------------------------------ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--pp-heading-font);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  color: var(--pp-gold);
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 22px rgba(242, 182, 50, 0.28);
+}
+
+main h2 {
+  color: var(--pp-gold);
+  font-size: 2rem;
+  margin-top: 2.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(242, 182, 50, 0.35);
+}
+
+main h2::before {
+  content: "\2693\FE0E";
+  display: inline-block;
+  margin-right: 0.55rem;
+  font-family: "Fira Sans", sans-serif;
+  font-size: 0.7em;
+  color: var(--pp-gold-dim);
+  vertical-align: 0.1em;
+}
+
+main h3 {
+  color: var(--pp-parchment);
+  font-size: 1.55rem;
+  margin-top: 1.9rem;
+}
+
+main h4 {
+  color: var(--pp-foam);
+  font-size: 1.25rem;
+}
+
+/* keep pkgdown's anchor links unobtrusive */
+.anchor {
+  opacity: 0.55;
+}
+
+h1:hover .anchor,
+h2:hover .anchor,
+h3:hover .anchor,
+h4:hover .anchor {
+  opacity: 1;
+}
+
+/* ---- Page header and logo ------------------------------------------------ */
+
+.page-header {
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+
+/* pkgdown sets `img.logo` / `.template-home img.logo` to a fixed width, so
+   these selectors are written to outrank them */
+.page-header img.logo {
+  float: right;
+  height: 4.5rem;
+  width: auto;
+  margin: 0.2rem 0 0.5rem 1.25rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  transition: transform 0.35s ease;
+}
+
+/* the home page gets the full-size jolly roger */
+.template-home .page-header img.logo {
+  height: 9rem;
+  width: auto;
+  margin-left: 1.5rem;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(242, 182, 50, 0.22));
+}
+
+.page-header img.logo:hover {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.template-home main {
+  position: relative;
+}
+
+.template-home .pirateplyr-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(5rem, 18vw, 10rem);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.template-home .pirateplyr-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(242, 182, 50, 0.22));
+}
+
+/* a length of rope instead of a plain rule */
+.page-header::after {
+  content: "";
+  display: block;
+  clear: both;
+  height: 6px;
+  margin-top: 1rem;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--pp-rope-a) 0 5px, var(--pp-rope-b) 5px 10px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  opacity: 0.9;
+}
+
+.page-header .dont-index,
+.page-header .dont-index a {
+  color: var(--pp-foam);
+}
+
+/* the README tagline becomes a scroll-like banner */
+blockquote {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 1.05rem 1.5rem 1.05rem 3.6rem;
+  background: linear-gradient(135deg, rgba(31, 74, 110, 0.6), rgba(14, 29, 49, 0.85));
+  border: 1px solid rgba(242, 182, 50, 0.45);
+  border-left: 6px solid var(--pp-gold);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  color: var(--pp-parchment);
+  font-family: var(--pp-heading-font);
+  font-size: 1.55rem;
+  line-height: 1.3;
+}
+
+blockquote::before {
+  content: "\2693\FE0E";
+  position: absolute;
+  left: 1.05rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Fira Sans", sans-serif;
+  font-size: 1.7rem;
+  color: var(--pp-gold);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* ---- Code ---------------------------------------------------------------- */
+
+pre {
+  position: relative;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(180deg, #091423 0%, #0b192b 100%);
+  color: #e6ddc6;
+  border: 1px solid rgba(242, 182, 50, 0.28);
+  border-left: 4px solid var(--pp-gold);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 0 36px rgba(0, 0, 0, 0.28);
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+:not(pre) > code {
+  background: rgba(242, 182, 50, 0.12);
+  border: 1px solid rgba(242, 182, 50, 0.22);
+  border-radius: 5px;
+  color: #f6d98a;
+  font-size: 0.88em;
+  padding: 0.08em 0.38em;
+}
+
+:not(pre) > code a {
+  color: inherit;
+}
+
+/* Syntax colours for the near-black code blocks.
+   pkgdown's compiled theme colours tokens with `pre code span.fu` (specificity
+   0,1,3), tuned for a light background. These selectors add `.sourceCode` so
+   they outrank it regardless of stylesheet order. */
+pre.sourceCode code span.co { color: #8399ad; font-style: italic; }
+pre.sourceCode code span.st,
+pre.sourceCode code span.ss,
+pre.sourceCode code span.vs,
+pre.sourceCode code span.ch,
+pre.sourceCode code span.sc { color: #8fd8ac; }
+pre.sourceCode code span.fu,
+pre.sourceCode code span.bu { color: #f2c14e; }
+pre.sourceCode code span.kw,
+pre.sourceCode code span.cf,
+pre.sourceCode code span.im,
+pre.sourceCode code span.pp { color: #f59a9f; }
+pre.sourceCode code span.dv,
+pre.sourceCode code span.fl,
+pre.sourceCode code span.bn,
+pre.sourceCode code span.cn { color: #ffab85; }
+pre.sourceCode code span.op,
+pre.sourceCode code span.ot { color: #9fcbe3; }
+pre.sourceCode code span.va,
+pre.sourceCode code span.at,
+pre.sourceCode code span.ex { color: #dfe8ee; }
+pre.sourceCode code span.dt,
+pre.sourceCode code span.cv { color: #86c5e8; }
+pre.sourceCode code span.er,
+pre.sourceCode code span.al,
+pre.sourceCode code span.wa { color: #ff8b8b; font-style: normal; font-weight: 600; }
+pre.sourceCode code span.do,
+pre.sourceCode code span.an,
+pre.sourceCode code span.in { color: #9db3c4; font-style: italic; }
+
+/* console output in rendered examples: legible, with a dim prompt.
+   (output lines carry the comment class too, hence the extra weight) */
+pre.sourceCode code span.r-out,
+pre.sourceCode code span.r-out.co {
+  color: #c4d3dc;
+  font-style: normal;
+}
+
+pre.sourceCode code span.r-pr {
+  color: #6f8aa0;
+}
+
+/* "copy" button added by pkgdown */
+.btn-copy-ex {
+  --bs-btn-bg: var(--pp-gold);
+  --bs-btn-border-color: var(--pp-gold);
+  --bs-btn-color: var(--pp-abyss);
+  --bs-btn-hover-bg: var(--pp-gold-bright);
+  --bs-btn-hover-border-color: var(--pp-gold-bright);
+  --bs-btn-hover-color: var(--pp-abyss);
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+div.sourceCode:hover .btn-copy-ex,
+.btn-copy-ex:focus {
+  opacity: 1;
+}
+
+/* ---- Buttons ------------------------------------------------------------- */
+
+.btn-primary {
+  --bs-btn-bg: var(--pp-gold);
+  --bs-btn-border-color: var(--pp-gold);
+  --bs-btn-color: var(--pp-abyss);
+  --bs-btn-hover-bg: var(--pp-gold-bright);
+  --bs-btn-hover-border-color: var(--pp-gold-bright);
+  --bs-btn-hover-color: var(--pp-abyss);
+  --bs-btn-active-bg: var(--pp-gold-dim);
+  --bs-btn-active-border-color: var(--pp-gold-dim);
+  --bs-btn-active-color: var(--pp-abyss);
+}
+
+/* ---- Tables (the README verb table, ledger style) ------------------------ */
 
 table,
 .table {
-  --bs-table-bg: transparent !important;
-  --bs-table-striped-bg: rgba(244, 241, 232, 0.06) !important;
-  --bs-table-hover-bg: rgba(244, 241, 232, 0.08) !important;
-  --bs-table-border-color: rgba(244, 241, 232, 0.2) !important;
-  background-color: transparent !important;
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--pp-parchment);
+  --bs-table-border-color: rgba(155, 189, 209, 0.2);
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: transparent;
+  width: 100%;
+  margin: 1.2rem 0 1.8rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(242, 182, 50, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: rgba(8, 17, 29, 0.35);
 }
 
-.table thead,
-.table tbody,
-.table tr,
-.table th,
-.table td {
-  background-color: transparent !important;
+.table thead th,
+table thead th {
+  background: linear-gradient(180deg, rgba(31, 74, 110, 0.75), rgba(20, 48, 77, 0.75));
+  border-bottom: 2px solid var(--pp-gold);
+  color: var(--pp-gold);
+  font-family: var(--pp-heading-font);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  padding: 0.65rem 0.9rem;
+}
+
+.table tbody td,
+table tbody td {
+  border-top: 1px solid rgba(155, 189, 209, 0.14);
+  padding: 0.5rem 0.9rem;
+  vertical-align: top;
+}
+
+.table tbody tr:nth-child(even) > *,
+table tbody tr:nth-child(even) > * {
+  --bs-table-bg-type: rgba(241, 231, 207, 0.045);
+}
+
+.table tbody tr:hover > *,
+table tbody tr:hover > * {
+  --bs-table-bg-state: rgba(242, 182, 50, 0.1);
+}
+
+@media (max-width: 767.98px) {
+  main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ---- Reference index and topic pages ------------------------------------- */
+
+/* each group of verbs is a chart panel */
+.template-reference-index main .section.level2 {
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 1.5rem 1.2rem;
+  background: linear-gradient(160deg, rgba(31, 74, 110, 0.38), rgba(10, 22, 38, 0.55));
+  border: 1px solid rgba(155, 189, 209, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.template-reference-index main .section.level2 > h2 {
+  margin-top: 0;
+}
+
+.template-reference-index .section-desc,
+.template-reference-index .section-desc p {
+  color: var(--pp-foam);
+  font-style: italic;
+}
+
+.template-reference-index main dl,
+.template-reference-topic main dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 15rem) 1fr;
+  gap: 0.45rem 1.4rem;
+  margin: 0.6rem 0 0;
+}
+
+.template-reference-index main dt,
+.template-reference-topic main dt {
+  font-weight: 600;
+  grid-column: 1;
+}
+
+.template-reference-index main dd,
+.template-reference-topic main dd {
+  grid-column: 2;
+  margin: 0;
+}
+
+.template-reference-topic main dd p:last-child {
+  margin-bottom: 0;
+}
+
+.template-reference-index main dt code {
+  font-size: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .template-reference-index main dl,
+  .template-reference-topic main dl {
+    display: block;
+  }
+
+  .template-reference-index main dd,
+  .template-reference-topic main dd {
+    margin-bottom: 0.7rem;
+  }
+}
+
+/* ---- Sidebar ------------------------------------------------------------- */
+
+aside h2 {
+  margin: 1.4rem 0 0.5rem;
+  padding: 0;
+  border: 0;
+  color: var(--pp-gold);
+  font-family: "Fira Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+aside h2::before {
+  content: none;
+}
+
+aside .roles,
+aside small {
+  color: var(--pp-foam);
+}
+
+/* pkgdown styles the TOC as `#toc>.nav a.nav-link` (1,2,1); match it */
+#toc > .nav a.nav-link {
+  border-left: 2px solid transparent;
+  border-radius: 0 0.375rem 0.375rem 0;
+  color: var(--pp-foam);
+}
+
+#toc > .nav a.nav-link:hover,
+#toc > .nav a.nav-link:focus {
+  background-color: rgba(242, 182, 50, 0.1);
+  color: var(--pp-gold-bright);
+}
+
+#toc > .nav a.nav-link.active {
+  background-color: rgba(242, 182, 50, 0.08);
+  border-left-color: var(--pp-gold);
+  color: var(--pp-gold);
+}
+
+/* ---- Footer -------------------------------------------------------------- */
+
+/* pkgdown nests the footer inside its page container; negative viewport margins
+   let the footer background run edge to edge while its content stays aligned. */
+footer {
+  position: relative;
+  width: 100vw;
+  margin: 5rem calc(50% - 50vw) 0;
+  padding: 2.1rem max(1.5rem, calc((100vw - 1320px) / 2 + 0.75rem)) 1.8rem;
+  background: linear-gradient(180deg, var(--pp-abyss) 0%, #050b13 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -18px 40px rgba(8, 17, 29, 0.3);
+  color: var(--pp-foam);
+}
+
+/* the wave dissolves into the footer instead of sitting above it as a hard edge */
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  height: 28px;
+  pointer-events: none;
+  background:
+    var(--pp-wave) repeat-x 0 2px / 120px 14px,
+    linear-gradient(180deg, transparent 0%, rgba(8, 17, 29, 0.72) 58%, var(--pp-abyss) 100%);
+  animation: pp-swell 14s linear infinite;
+}
+
+.pkgdown-footer-left p::after {
+  content: " \1F3F4\200D\2620\FE0F";
+}
+
+@keyframes pp-swell {
+  from {
+    background-position: 0 2px, 0 0;
+  }
+
+  to {
+    background-position: 120px 2px, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer::before {
+    animation: none;
+  }
+
+  .page-header img.logo,
+  .btn-copy-ex {
+    transition: none;
+  }
+}
+
+/* ---- Small screens ------------------------------------------------------- */
+
+@media (max-width: 575.98px) {
+  .page-header img.logo,
+  .template-home .page-header img.logo {
+    height: 5rem;
+    margin-left: 1rem;
+  }
+
+  .template-home .page-header {
+    padding-right: 4.5rem;
+  }
+
+  .template-home .pirateplyr-logo {
+    top: 0.15rem;
+    width: 3.5rem;
+  }
+
+  blockquote {
+    font-size: 1.3rem;
+    padding-left: 3.1rem;
+  }
 }

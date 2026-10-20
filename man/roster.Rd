@@ -9,7 +9,8 @@ roster(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Variables to count by fer the roll call}
+\item{...}{Variables to count by fer the roll call. Other arguments (e.g.
+\code{wt}, \code{sort}, \code{name}) are passed on to \code{\link[dplyr:count]{dplyr::count()}}.}
 }
 \value{
 A data frame with tallied deckhands
@@ -20,3 +21,12 @@ Take a headcount of yer bilge rats to see how many swabs be in each station! (co
 \examples{
 mtcars |> roster(cyl, gear)
 }
+\seealso{
+\code{\link[dplyr:count]{dplyr::count()}}
+
+Other count verbs: 
+\code{\link{add_rollcall}()},
+\code{\link{add_roster}()},
+\code{\link{rollcall}()}
+}
+\concept{count verbs}

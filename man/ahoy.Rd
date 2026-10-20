@@ -13,5 +13,9 @@ ahoy(.data)
 The data frame, untouched booty fer piping
 }
 \description{
-Keep yer chain of operations sailin' smooth like a fair wind
+Keep yer chain of operations sailin' smooth like a fair wind. There be no
+dplyr equivalent: \code{ahoy()} hands the data back untouched.
+}
+\examples{
+mtcars |> ahoy() |> behead(3)
 }

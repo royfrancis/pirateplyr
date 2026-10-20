@@ -4,10 +4,13 @@
 \alias{mutiny}
 \title{Mutiny the orders (ungroup)}
 \usage{
-mutiny(.data)
+mutiny(.data, ...)
 }
 \arguments{
 \item{.data}{A grouped data frame}
+
+\item{...}{Optional variables to remove from the crew. If none be named,
+every crew be broken up.}
 }
 \value{
 An ungrouped data frame with the crew runnin' rogue
@@ -17,4 +20,15 @@ Break up the crews and let 'em run wild again (ungroup equivalent)
 }
 \examples{
 mtcars |> crew(cyl) |> mutiny()
+mtcars |> crew(cyl, gear) |> mutiny(gear)
 }
+\seealso{
+\code{\link[dplyr:group_by]{dplyr::ungroup()}}
+
+Other group verbs: 
+\code{\link{crew}()},
+\code{\link{gist}()},
+\code{\link{overhaul}()},
+\code{\link{rowboat}()}
+}
+\concept{group verbs}

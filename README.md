@@ -1,6 +1,6 @@
-# pirateplyr 🏴‍☠️ <a href="https://github.com/royfrancis/pirateplyr"><img src="man/figures/logo.png" align="right" height="120" alt="pirateplyr jolly roger" /></a>
+# pirateplyr 🏴‍☠️ <a href='https://github.com/royfrancis/ggtargets'><img src='man/figures/logo.webp' align="right" height="200px" /></a>
 
-[![ci_badge](https://github.com/royfrancis/pirateplyr/workflows/pkgdown/badge.svg)](https://github.com/royfrancis/pirateplyr/actions?workflow=pkgdown)
+[![r-cmd-check](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml) [![docs](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yaml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yaml) [![codecov](https://codecov.io/gh/royfrancis/pirateplyr/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pirateplyr/)
 
 > dplyr but hoist the colors and let the data plunder begin ⚓️
 
@@ -14,6 +14,8 @@
 pak::pak("royfrancis/pirateplyr")
 ```
 
+Attachin' `pirateplyr` also attaches `dplyr`, so helpers like `%>%`, `n()`, `desc()` and `across()` work straight away.
+
 ## Code of the colors
 
 | dplyr verb | pirateplyr verb | Meaning |
@@ -22,20 +24,39 @@ pak::pak("royfrancis/pirateplyr")
 | `select()` | `ransack()` | Ransack yer data and keep them columns worth plunderin' |
 | `mutate()` | `bewitch()` | Transform yer data with dark column-creatin' magic |
 | `summarise()` | `gist()` | Distill a whole ship's log down to the bloody gist, savvy? |
+| `reframe()` | `overhaul()` | Refit each crew's report to any number o' rows |
 | `arrange()` | `muster()` | Call the scallywags to formation, lined up by rank from cap'n to cabin boy! |
 | `group_by()` | `crew()` | Gather the scallywags into their proper gangs |
 | `ungroup()` | `mutiny()` | Break up the crews and let 'em run wild again |
+| `rowwise()` | `rowboat()` | Chain every row to its own oar so it works alone |
 | `rename()` | `christen()` | Rechristen yer columns with proper seafarin' names |
+| `rename_with()` | `christen_with()` | Rechristen a whole crew o' columns in one go |
+| `relocate()` | `restow()` | Move yer cargo to a better spot in the hold |
 | `distinct()` | `cull()` | Cull the weaklings and toss the duplicate entries to the sharks! |
-| `pull()` | `yoink()` | Snatch a single column right out o' there, it's yers now! |
+| `pull()` | `yoink()` | Snatch a single column right out o' there - it be yers now! |
+| `glimpse()` | `spyglass()` | Get a quick look at every column on the horizon |
+| `slice()` | `cleave()` | Hack out rows by their place in the line |
 | `slice_head()` | `behead()` | Take just the first few rows, off with the rest! |
+| `slice_tail()` | `stern()` | Take just the rear o' the ship, the rest be left in the wake! |
+| `slice_max()` | `captain()` | Pick the rows with the biggest values, the true cap'ns o' the fleet |
+| `slice_min()` | `swabbie()` | Pick the rows with the smallest values, the lowliest swabbies on deck |
+| `slice_sample()` | `pressgang()` | Drag random scallywags aboard, no questions asked |
 | `count()` | `roster()` | Take a headcount of yer bilge rats to see how many swabs be in each station! |
+| `tally()` | `rollcall()` | Count the crew already gathered into gangs |
+| `add_count()` | `add_roster()` | Stamp every row with how many swabs share its station |
+| `add_tally()` | `add_rollcall()` | Stamp every row with the size o' its gang |
+| `bind_rows()` | `lash()` | Lash data frames together, one atop the other |
+| `bind_cols()` | `braid()` | Braid data frames side by side like strands o' rope |
 | `left_join()` | `port()` | Join from the port side so the left table stays aboard |
 | `right_join()` | `starboard()` | Join from the starboard side so the right table stays aboard |
 | `inner_join()` | `aboard()` | Only scallywags aboard both ships make the cut |
 | `full_join()` | `armada()` | Bring the whole fleet together, every last bilge rat |
 | `anti_join()` | `maroon()` | Strand rows with no match on a deserted isle |
 | `semi_join()` | `allies()` | Keep rows that have allies in the other ship |
+| `cross_join()` | `broadside()` | Every gun on port fires at every ship on starboard |
+| *(none)* | `ahoy()` | Hand the data back untouched, handy fer startin' a pipe |
+
+Extra dplyr arguments such as `.by`, `.keep`, `.keep_all`, `by` and `suffix` pass straight through, so `plunder(mtcars, mpg > 20, .by = cyl)` works just as in dplyr.
 
 ## Voyages that slap the mainmast
 
@@ -135,7 +156,7 @@ mpg_four <- mtcars |>
 mean(mpg_four)  # Average MPG fer nimble ships
 ```
 
-### Full broadside
+### Full campaign
 
 ```r
 # Entire campaign fer fearless buccaneers
@@ -164,7 +185,8 @@ mtcars |>
 - **Crew before distillin':** `crew()` before `gist()` keeps yer gangs tidy.
 - **Mutiny when finished:** `mutiny()` after summaries so future verbs don't stay grouped.
 - **Christen smartly:** Rename columns the crew can shout without trippin' over their tongues.
-- **Check the hold:** Drop in `glimpse()` or `head()` between verbs to avoid mutiny.
+- **Check the hold:** Drop in `spyglass()` (or `glimpse()`) between verbs to avoid mutiny.
+- **Mix and match:** Every plain dplyr verb still works alongside the pirate ones.
 
 ## Why hoist this flag?
 
@@ -180,16 +202,29 @@ Hoist yer own patches! If ye've a sharper sea shanty or slicker syntax, chart a 
 
 ## Nautical glossary
 
-- **Ahoy**: Standard greeting when the package loads, signalin' friendly intentions.
+- **Ahoy**: Hand the data back untouched, a friendly way to start a pipe. The package also greets ye with a message when it loads.
 - **Mutiny**: Smash the formation and let the crew run free.
 - **Roster**: The headcount of bilge rats by station.
-- **Behead**: Keep only the first few rows; the rest walk the plank.
+- **Rollcall**: The headcount of a crew that be already gathered.
+- **Behead**: Keep only the first few rows; the rest walk the plank. (It keeps the head, it does not remove it!)
+- **Stern**: Keep only the last few rows; the rest be left in the wake.
+- **Captain**: The rows with the biggest values.
+- **Swabbie**: The rows with the smallest values.
+- **Pressgang**: Haul random rows aboard.
+- **Cleave**: Hack out rows by position.
 - **Crew**: Roll call fer the scallywags before a raid.
+- **Rowboat**: Every row gets its own oar.
 - **Muster**: Call the scallywags to formation by rank.
 - **Gist**: The bloody essence of yer ship's log.
+- **Overhaul**: A gist that may return many rows per crew.
 - **Cull**: Cull the weaklings and toss the duplicate entries to the sharks!
 - **Plunder**: Seize precious rows without remorse.
 - **Yoink**: Snatch treasure and hide it in yer pocket.
+- **Spyglass**: A quick look at the whole horizon of columns.
+- **Restow**: Shift cargo to a better spot in the hold.
+- **Lash**: Tie data frames together end to end.
+- **Braid**: Weave data frames together side by side.
+- **Broadside**: Every row on one ship against every row on the other.
 
 ## License
 

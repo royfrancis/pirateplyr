@@ -11,7 +11,8 @@ armada(x, y, ...)
 
 \item{y}{A data frame or tibble}
 
-\item{...}{Other arguments passed to full_join()}
+\item{...}{Other arguments (e.g. \code{by}, \code{suffix}) passed on to
+\code{\link[dplyr:mutate-joins]{dplyr::full_join()}}}
 }
 \value{
 A merged data frame
@@ -19,3 +20,20 @@ A merged data frame
 \description{
 Bring the whole fleet together - every last bilge rat (full_join equivalent)
 }
+\examples{
+df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
+df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
+df1 |> armada(df2, by = "id")
+}
+\seealso{
+\code{\link[dplyr:mutate-joins]{dplyr::full_join()}}
+
+Other join verbs: 
+\code{\link{aboard}()},
+\code{\link{allies}()},
+\code{\link{broadside}()},
+\code{\link{maroon}()},
+\code{\link{port}()},
+\code{\link{starboard}()}
+}
+\concept{join verbs}

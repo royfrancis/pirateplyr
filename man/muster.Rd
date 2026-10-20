@@ -9,7 +9,8 @@ muster(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Variables to sort by fer the roll call}
+\item{...}{Variables to sort by fer the roll call. Other arguments (e.g.
+\code{.by_group}) are passed on to \code{\link[dplyr:arrange]{dplyr::arrange()}}.}
 }
 \value{
 A mustered data frame ready fer inspection
@@ -20,3 +21,17 @@ Call the scallywags to formation, lined up by rank from cap'n to cabin boy! (arr
 \examples{
 mtcars |> muster(desc(mpg), hp)
 }
+\seealso{
+\code{\link[dplyr:arrange]{dplyr::arrange()}}
+
+Other row verbs: 
+\code{\link{behead}()},
+\code{\link{captain}()},
+\code{\link{cleave}()},
+\code{\link{cull}()},
+\code{\link{plunder}()},
+\code{\link{pressgang}()},
+\code{\link{stern}()},
+\code{\link{swabbie}()}
+}
+\concept{row verbs}

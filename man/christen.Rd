@@ -20,3 +20,15 @@ Rechristen yer columns with proper seafarin' names (rename equivalent)
 \examples{
 mtcars |> christen(miles_per_gallon = mpg, horse_power = hp)
 }
+\seealso{
+\code{\link[dplyr:rename]{dplyr::rename()}}
+
+Other column verbs: 
+\code{\link{bewitch}()},
+\code{\link{christen_with}()},
+\code{\link{ransack}()},
+\code{\link{restow}()},
+\code{\link{spyglass}()},
+\code{\link{yoink}()}
+}
+\concept{column verbs}

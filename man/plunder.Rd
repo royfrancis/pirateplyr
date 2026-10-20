@@ -9,7 +9,8 @@ plunder(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Logical predicates fer the plunder}
+\item{...}{Logical predicates fer the plunder. Other arguments (e.g. \code{.by})
+are passed on to \code{\link[dplyr:filter]{dplyr::filter()}}.}
 }
 \value{
 A data frame with scallywags left overboard
@@ -20,3 +21,17 @@ Grab the shiny rows, leave the boring barnacles behind (filter equivalent)
 \examples{
 mtcars |> plunder(mpg > 20, cyl == 4)
 }
+\seealso{
+\code{\link[dplyr:filter]{dplyr::filter()}}
+
+Other row verbs: 
+\code{\link{behead}()},
+\code{\link{captain}()},
+\code{\link{cleave}()},
+\code{\link{cull}()},
+\code{\link{muster}()},
+\code{\link{pressgang}()},
+\code{\link{stern}()},
+\code{\link{swabbie}()}
+}
+\concept{row verbs}

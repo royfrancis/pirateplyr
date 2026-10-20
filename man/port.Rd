@@ -11,7 +11,8 @@ port(x, y, ...)
 
 \item{y}{A data frame or tibble (ship comin' alongside)}
 
-\item{...}{Other arguments passed to left_join()}
+\item{...}{Other arguments (e.g. \code{by}, \code{suffix}) passed on to
+\code{\link[dplyr:mutate-joins]{dplyr::left_join()}}}
 }
 \value{
 A merged data frame
@@ -23,4 +24,17 @@ Join from port side - all yer left table stays aboard (left_join equivalent)
 df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
 df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
 df1 |> port(df2, by = "id")
+df1 |> port(df2, by = join_by(id))
 }
+\seealso{
+\code{\link[dplyr:mutate-joins]{dplyr::left_join()}}
+
+Other join verbs: 
+\code{\link{aboard}()},
+\code{\link{allies}()},
+\code{\link{armada}()},
+\code{\link{broadside}()},
+\code{\link{maroon}()},
+\code{\link{starboard}()}
+}
+\concept{join verbs}

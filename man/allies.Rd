@@ -11,7 +11,7 @@ allies(x, y, ...)
 
 \item{y}{A data frame or tibble}
 
-\item{...}{Other arguments passed to semi_join()}
+\item{...}{Other arguments (e.g. \code{by}) passed on to \code{\link[dplyr:filter-joins]{dplyr::semi_join()}}}
 }
 \value{
 A data frame with allied rows
@@ -19,3 +19,20 @@ A data frame with allied rows
 \description{
 Keep rows that have allies in the other ship (semi_join equivalent)
 }
+\examples{
+df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
+df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
+df1 |> allies(df2, by = "id")
+}
+\seealso{
+\code{\link[dplyr:filter-joins]{dplyr::semi_join()}}
+
+Other join verbs: 
+\code{\link{aboard}()},
+\code{\link{armada}()},
+\code{\link{broadside}()},
+\code{\link{maroon}()},
+\code{\link{port}()},
+\code{\link{starboard}()}
+}
+\concept{join verbs}

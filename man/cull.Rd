@@ -9,7 +9,8 @@ cull(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Optional columns to determine uniqueness}
+\item{...}{Optional columns to determine uniqueness. Other arguments (e.g.
+\code{.keep_all}) are passed on to \code{\link[dplyr:distinct]{dplyr::distinct()}}.}
 }
 \value{
 A data frame with loyal uniques
@@ -20,3 +21,17 @@ Cull the weaklings and toss the duplicate entries to the sharks! (distinct equiv
 \examples{
 mtcars |> cull(cyl)
 }
+\seealso{
+\code{\link[dplyr:distinct]{dplyr::distinct()}}
+
+Other row verbs: 
+\code{\link{behead}()},
+\code{\link{captain}()},
+\code{\link{cleave}()},
+\code{\link{muster}()},
+\code{\link{plunder}()},
+\code{\link{pressgang}()},
+\code{\link{stern}()},
+\code{\link{swabbie}()}
+}
+\concept{row verbs}

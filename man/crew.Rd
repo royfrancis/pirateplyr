@@ -9,7 +9,8 @@ crew(.data, ...)
 \arguments{
 \item{.data}{A data frame or tibble}
 
-\item{...}{Variables to rally into gangs}
+\item{...}{Variables to rally into gangs. Other arguments (e.g. \code{.add})
+are passed on to \code{\link[dplyr:group_by]{dplyr::group_by()}}.}
 }
 \value{
 A crewed data frame
@@ -20,3 +21,13 @@ Gather the scallywags into their proper gangs (group_by equivalent)
 \examples{
 mtcars |> crew(cyl) |> gist(avg_mpg = mean(mpg))
 }
+\seealso{
+\code{\link[dplyr:group_by]{dplyr::group_by()}}
+
+Other group verbs: 
+\code{\link{gist}()},
+\code{\link{mutiny}()},
+\code{\link{overhaul}()},
+\code{\link{rowboat}()}
+}
+\concept{group verbs}

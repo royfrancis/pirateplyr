@@ -11,7 +11,8 @@ starboard(x, y, ...)
 
 \item{y}{A data frame or tibble (starboard main deck)}
 
-\item{...}{Other arguments passed to right_join()}
+\item{...}{Other arguments (e.g. \code{by}, \code{suffix}) passed on to
+\code{\link[dplyr:mutate-joins]{dplyr::right_join()}}}
 }
 \value{
 A merged data frame
@@ -19,3 +20,20 @@ A merged data frame
 \description{
 Join from starboard - all yer right table stays aboard (right_join equivalent)
 }
+\examples{
+df1 <- data.frame(id = 1:3, name = c("Anne", "Jack", "Mary"))
+df2 <- data.frame(id = c(2, 3, 4), score = c(90, 85, 88))
+df1 |> starboard(df2, by = "id")
+}
+\seealso{
+\code{\link[dplyr:mutate-joins]{dplyr::right_join()}}
+
+Other join verbs: 
+\code{\link{aboard}()},
+\code{\link{allies}()},
+\code{\link{armada}()},
+\code{\link{broadside}()},
+\code{\link{maroon}()},
+\code{\link{port}()}
+}
+\concept{join verbs}

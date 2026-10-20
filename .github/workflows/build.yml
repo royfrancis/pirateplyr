@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        r: ['release', 'oldrel-1', 'oldrel-2']
+        r: ['release', 'oldrel-1']
 
     steps:
       - uses: actions/checkout@v6

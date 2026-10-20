@@ -2,7 +2,7 @@
 ## Build, check, test, code coverage on Linux
 ## Required secrets: CODECOV_TOKEN
 
-name: linux
+name: r-cmd-check
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ env:
   R_KEEP_PKG_SOURCE: yes
 
 jobs:
-  linux:
+  r-cmd-check:
     runs-on: ubuntu-latest
     name: ubuntu-latest (${{ matrix.r }})
     strategy:

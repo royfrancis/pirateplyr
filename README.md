@@ -1,6 +1,6 @@
-# pirateplyr 🏴‍☠️ <a href='https://github.com/royfrancis/ggtargets'><img src='man/figures/logo.webp' align="right" height="180px" /></a>
+# pirateplyr 🏴‍☠️ <a href='https://github.com/royfrancis/pirateplyr'><img src='man/figures/logo.webp' align="right" height="180px" /></a>
 
-[![r-cmd-check](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml) [![docs](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yaml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yaml) [![codecov](https://codecov.io/gh/royfrancis/pirateplyr/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pirateplyr/)
+[![r-cmd-check](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml) [![pkgdown](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yml) [![codecov](https://codecov.io/gh/royfrancis/pirateplyr/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pirateplyr/)
 
 > dplyr but hoist the colors and let the data plunder begin ⚓️
 

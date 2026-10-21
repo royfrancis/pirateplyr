@@ -1,7 +1,7 @@
 ---
-title: "pirateplyr Cheat Sheet 🏴‍☠️⚓️"
+title: "Cheat Sheet 🏴‍☠️⚓️"
 vignette: >
-  %\VignetteIndexEntry{pirateplyr Cheat Sheet 🏴‍☠️⚓️}
+  %\VignetteIndexEntry{Cheat Sheet 🏴‍☠️⚓️}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---

@@ -1,5 +1,7 @@
 # pirateplyr 0.0.0.9001
 
+* 21-Oct-2026
+
 ## New verbs
 
 * Rows: `stern()` (`slice_tail()`), `captain()` (`slice_max()`), `swabbie()` (`slice_min()`), `pressgang()` (`slice_sample()`), `cleave()` (`slice()`).
@@ -24,4 +26,5 @@
 
 # pirateplyr 0.0.0.9000
 
-Initial release.
+* 19-Nov-2025
+* Initial release

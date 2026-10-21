@@ -84,11 +84,9 @@ reference:
 
 navbar:
   left:
-    - text: Treasure Map
+    - text: "Treasure Map 🗺️"
       href: reference/index.html
-    - text: Galley Log
-      menu:
-      - text: "pirateplyr Cheat Sheet 🏴‍☠️⚓️"
-        href: articles/cheatsheet.html
-    - text: Ship's Log
+    - text: "Cheat Sheet 🧭"
+      href: articles/cheatsheet.html
+    - text: "Logbook 📜"
       href: news/index.html

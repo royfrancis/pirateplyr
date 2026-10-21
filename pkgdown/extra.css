@@ -38,6 +38,11 @@ body {
   color: var(--pp-parchment);
 }
 
+body > .container > .row > main,
+body > .container > .row > aside {
+  margin-top: 4rem;
+}
+
 .pp-background-images {
   position: absolute;
   top: 0;
@@ -311,19 +316,6 @@ h4:hover .anchor {
 .template-home aside .pirateplyr-logo:hover {
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(242, 182, 50, 0.42));
   transform: rotate(-2deg) scale(1.06);
-}
-
-/* a length of rope instead of a plain rule */
-.page-header::after {
-  content: "";
-  display: block;
-  clear: both;
-  height: 6px;
-  margin-top: 1rem;
-  border-radius: 3px;
-  background: repeating-linear-gradient(135deg, var(--pp-rope-a) 0 5px, var(--pp-rope-b) 5px 10px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
-  opacity: 0.9;
 }
 
 .page-header .dont-index,

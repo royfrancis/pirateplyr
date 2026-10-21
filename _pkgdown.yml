@@ -1,3 +1,4 @@
+title: pirateplyr
 url: https://royfrancis.github.io/pirateplyr/
 template:
   bootstrap: 5
@@ -16,7 +17,7 @@ template:
     code-color: "#f6d98a"
     border-color: "#1f4a6e"
     base_font:
-      google: "Fira Sans"
+      google: "Grenze"
     heading_font:
       google: "Pirata One"
     code_font:

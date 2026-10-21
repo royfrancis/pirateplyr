@@ -16,13 +16,19 @@
   --pp-rope-a: #c9a35a;
   --pp-rope-b: #7d5a24;
   --pp-heading-font: "Pirata One", "Palatino Linotype", Palatino, serif;
-  --pp-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 Q15 0 30 7 T60 7 T90 7 T120 7' fill='none' stroke='%231f4a6e' stroke-width='2.5'/%3E%3C/svg%3E");
+  --pp-background-image-min-size: 60px;
+  --pp-background-image-max-size: 80px;
+  --pp-background-images-per-viewport: 6;
+  --pp-background-image-opacity: 0.14;
+  --pp-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='22' viewBox='0 0 90 22'%3E%3Cpath d='M-15 7 Q-7.5 2 0 7 T15 7 T30 7 T45 7 T60 7 T75 7 T90 7 T105 7 L105 22 L-15 22 Z' fill='%2308111d'/%3E%3Cpath d='M-15 7 Q-7.5 2 0 7 T15 7 T30 7 T45 7 T60 7 T75 7 T90 7 T105 7' fill='none' stroke='%231f4a6e' stroke-width='2'/%3E%3C/svg%3E");
   scrollbar-color: var(--pp-tide) var(--pp-abyss);
 }
 
 /* ---- Page ---------------------------------------------------------------- */
 
 body {
+  position: relative;
+  isolation: isolate;
   background-color: var(--pp-night);
   background-image:
     radial-gradient(900px 420px at 88% -60px, rgba(242, 182, 50, 0.12), transparent 70%),
@@ -30,6 +36,26 @@ body {
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--pp-parchment);
+}
+
+.pp-background-images {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pp-background-images img {
+  position: absolute;
+  width: var(--pp-background-image-max-size);
+  max-width: var(--pp-background-image-max-size);
+  height: auto;
+  opacity: var(--pp-background-image-opacity);
+  transform: translate(-50%, -50%) rotate(var(--pp-image-angle));
 }
 
 ::selection {
@@ -272,24 +298,19 @@ h4:hover .anchor {
   transform: rotate(-5deg) scale(1.05);
 }
 
-.template-home main {
-  position: relative;
-}
-
-.template-home .pirateplyr-logo {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: clamp(5rem, 18vw, 10rem);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.template-home .pirateplyr-logo img {
+.template-home aside .pirateplyr-logo {
   display: block;
-  width: 100%;
+  width: min(140px, 10rem);
   height: auto;
+  margin-top: 2rem;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(242, 182, 50, 0.22));
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.template-home aside .pirateplyr-logo:hover {
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(242, 182, 50, 0.42));
+  transform: rotate(-2deg) scale(1.06);
 }
 
 /* a length of rope instead of a plain rule */
@@ -366,7 +387,7 @@ pre code {
   border: 1px solid rgba(242, 182, 50, 0.22);
   border-radius: 5px;
   color: #f6d98a;
-  font-size: 0.88em;
+  font-size: 0.80em;
   padding: 0.08em 0.38em;
 }
 
@@ -513,7 +534,7 @@ table tbody tr:hover > * {
 .template-reference-index main .section.level2 {
   margin: 0 0 1.5rem;
   padding: 1.1rem 1.5rem 1.2rem;
-  background: linear-gradient(160deg, rgba(31, 74, 110, 0.38), rgba(10, 22, 38, 0.55));
+  background: linear-gradient(160deg, var(--pp-deep), var(--pp-abyss));
   border: 1px solid rgba(155, 189, 209, 0.2);
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
@@ -633,13 +654,38 @@ footer::before {
   position: absolute;
   left: 0;
   right: 0;
-  top: -28px;
-  height: 28px;
+  top: -22px;
+  bottom: 0;
+  z-index: 2;
   pointer-events: none;
   background:
-    var(--pp-wave) repeat-x 0 2px / 120px 14px,
-    linear-gradient(180deg, transparent 0%, rgba(8, 17, 29, 0.72) 58%, var(--pp-abyss) 100%);
+    var(--pp-wave) repeat-x 0 0 / 90px 22px,
+    linear-gradient(180deg, var(--pp-abyss), #050b13) no-repeat 0 22px / 100% calc(100% - 22px);
   animation: pp-swell 14s linear infinite;
+}
+
+footer > * {
+  position: relative;
+  z-index: 3;
+}
+
+.pkgdown-footer-right {
+  padding-right: clamp(7.5rem, 14vw, 10rem);
+}
+
+footer::after {
+  content: "";
+  position: absolute;
+  right: max(1rem, calc((100vw - 1320px) / 2 + 0.75rem));
+  top: -45px;
+  width: clamp(7.5rem, 13vw, 10rem);
+  aspect-ratio: 3 / 2;
+  z-index: 1;
+  pointer-events: none;
+  background: url("ship.webp") center bottom / contain no-repeat;
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.5));
+  transform-origin: 55% 60%;
+  animation: pp-galley-sway 7s ease-in-out infinite;
 }
 
 .pkgdown-footer-left p::after {
@@ -648,22 +694,39 @@ footer::before {
 
 @keyframes pp-swell {
   from {
-    background-position: 0 2px, 0 0;
+    background-position: 0 0, 0 22px;
   }
 
   to {
-    background-position: 120px 2px, 0 0;
+    background-position: 90px 0, 0 22px;
+  }
+}
+
+@keyframes pp-galley-sway {
+  0%,
+  100% {
+    transform: translateY(-60%) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(calc(-60% - 4px)) rotate(1.5deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  footer::before {
+  footer::before,
+  footer::after {
     animation: none;
   }
 
   .page-header img.logo,
+  .template-home aside .pirateplyr-logo,
   .btn-copy-ex {
     transition: none;
+  }
+
+  .template-home aside .pirateplyr-logo:hover {
+    transform: none;
   }
 }
 
@@ -674,15 +737,6 @@ footer::before {
   .template-home .page-header img.logo {
     height: 5rem;
     margin-left: 1rem;
-  }
-
-  .template-home .page-header {
-    padding-right: 4.5rem;
-  }
-
-  .template-home .pirateplyr-logo {
-    top: 0.15rem;
-    width: 3.5rem;
   }
 
   blockquote {

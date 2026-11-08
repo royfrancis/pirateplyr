@@ -1,7 +1,8 @@
 /* pirateplyr pkgdown theme: moonlit sea, gold doubloons and ship's-log parchment.
    Palette is drawn from the hex logo (navy hull, steel blue stripes, gold trim).
    Base colours and fonts live in _pkgdown.yml (template.bslib); this file adds
-   the decoration. Only plain CSS, no extra assets. */
+   the decoration. Artwork is plain CSS, inline SVG, or the illustrated assets in
+   pkgdown/assets/ (pkgdown copies them next to this file). */
 
 :root {
   --pp-abyss: #08111d;
@@ -15,13 +16,48 @@
   --pp-gold-dim: #b98b3e;
   --pp-rope-a: #c9a35a;
   --pp-rope-b: #7d5a24;
+  --pp-ink: #2b1d0e;
+  --pp-ink-soft: #5a3f1c;
+  --pp-paper-light: #f7eed6;
+  --pp-paper: #ecdcb4;
+  --pp-paper-dark: #d4bc86;
   --pp-heading-font: "Pirata One", "Palatino Linotype", Palatino, serif;
+  --pp-subheading-font: "Grenze", "Palatino Linotype", Palatino, serif;
+  --pp-icon-font: "Font Awesome 6 Free";
   --pp-background-image-min-size: 60px;
   --pp-background-image-max-size: 80px;
   --pp-background-images-per-viewport: 6;
+  --pp-background-images-max: 14;
   --pp-background-image-opacity: 0.14;
   --pp-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='22' viewBox='0 0 90 22'%3E%3Cpath d='M-15 7 Q-7.5 2 0 7 T15 7 T30 7 T45 7 T60 7 T75 7 T90 7 T105 7 L105 22 L-15 22 Z' fill='%2308111d'/%3E%3Cpath d='M-15 7 Q-7.5 2 0 7 T15 7 T30 7 T45 7 T60 7 T75 7 T90 7 T105 7' fill='none' stroke='%231f4a6e' stroke-width='2'/%3E%3C/svg%3E");
+  /* a twisted rope that sags between brass rings, with a valance in the navbar's colour filling the gap
+     between the navbar and the rope; one 120px tile repeats along the navbar */
+  --pp-rope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 2.5 H120 V7.5 Q60.0 27.5 0 7.5 Z' fill='%2308111d' fill-opacity='.94'/%3E%3Cpath d='M0 4.5 Q60.0 24.5 120 4.5' fill='none' stroke='%232a1a08' stroke-width='7.2' stroke-linecap='round'/%3E%3Cpath d='M0 4.5 Q60.0 24.5 120 4.5' fill='none' stroke='%238a6428' stroke-width='5.6'/%3E%3Cpath d='M1.99 2.53 L3.72 8.33' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M-0.79 1.50 L0.79 7.50' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M7.62 4.28 L9.52 10.02' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M4.84 3.33 L6.59 9.29' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M13.25 5.85 L15.32 11.54' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M10.46 4.99 L12.39 10.90' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M18.88 7.25 L21.12 12.86' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M16.09 6.47 L18.19 12.32' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M24.51 8.46 L26.92 14.01' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M21.72 7.78 L24.00 13.56' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M30.14 9.50 L32.72 14.97' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M27.34 8.90 L29.80 14.61' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M35.77 10.35 L38.51 15.74' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M32.97 9.85 L35.60 15.48' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M41.40 11.03 L44.31 16.33' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M38.60 10.62 L41.40 16.16' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M47.03 11.53 L50.11 16.74' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M44.23 11.21 L47.20 16.66' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M52.67 11.86 L55.91 16.96' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M49.85 11.62 L53.00 16.97' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M58.30 12.00 L61.70 17.00' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M55.48 11.85 L58.80 17.10' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M63.94 11.96 L67.49 16.85' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M61.12 11.90 L64.60 17.05' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M69.57 11.75 L73.28 16.52' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M66.75 11.78 L70.39 16.81' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M75.21 11.36 L79.07 16.01' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M72.39 11.48 L76.19 16.39' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M80.86 10.78 L84.86 15.31' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M78.02 10.99 L81.98 15.79' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M86.50 10.03 L90.64 14.44' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M83.66 10.33 L87.76 15.00' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M92.15 9.10 L96.42 13.37' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M89.31 9.49 L93.55 14.03' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M97.80 7.98 L102.20 12.13' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M94.95 8.47 L99.33 12.87' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M103.45 6.69 L107.98 10.70' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M100.60 7.26 L105.11 11.53' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M109.11 5.22 L113.75 9.09' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M106.25 5.88 L110.89 10.01' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M114.77 3.56 L119.52 7.30' stroke='%23e2c070' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M111.91 4.32 L116.66 8.31' stroke='%234a2f10' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M0.54 2.89 L3.51 3.85 L6.49 4.77 L9.46 5.64 L12.44 6.46 L15.41 7.23 L18.39 7.94 L21.36 8.61 L24.33 9.23 L27.31 9.80 L30.28 10.32 L33.25 10.79 L36.22 11.21 L39.20 11.59 L42.17 11.91 L45.14 12.18 L48.11 12.40 L51.08 12.58 L54.06 12.70 L57.03 12.78 L60.00 12.80 L62.97 12.78 L65.94 12.70 L68.92 12.58 L71.89 12.40 L74.86 12.18 L77.83 11.91 L80.80 11.59 L83.78 11.21 L86.75 10.79 L89.72 10.32 L92.69 9.80 L95.67 9.23 L98.64 8.61 L101.61 7.94 L104.59 7.23 L107.56 6.46 L110.54 5.64 L113.51 4.77 L116.49 3.85 L119.46 2.89' fill='none' stroke='%23fff2c4' stroke-opacity='.38' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M-0.63 6.40 L2.40 7.38 L5.43 8.32 L8.45 9.20 L11.48 10.03 L14.51 10.82 L17.55 11.55 L20.58 12.23 L23.61 12.86 L26.64 13.44 L29.67 13.97 L32.70 14.45 L35.74 14.88 L38.77 15.26 L41.80 15.59 L44.83 15.87 L47.87 16.10 L50.90 16.27 L53.93 16.40 L56.97 16.47 L60.00 16.50 L63.03 16.47 L66.07 16.40 L69.10 16.27 L72.13 16.10 L75.17 15.87 L78.20 15.59 L81.23 15.26 L84.26 14.88 L87.30 14.45 L90.33 13.97 L93.36 13.44 L96.39 12.86 L99.42 12.23 L102.45 11.55 L105.49 10.82 L108.52 10.03 L111.55 9.20 L114.57 8.32 L117.60 7.38 L120.63 6.40' fill='none' stroke='%231c1006' stroke-opacity='.42' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='4.5' r='3.1' fill='%23d9b45a' stroke='%233a2410' stroke-width='1.2'/%3E%3Ccircle cx='0' cy='4.5' r='1.1' fill='%233a2410'/%3E%3Ccircle cx='120' cy='4.5' r='3.1' fill='%23d9b45a' stroke='%233a2410' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='4.5' r='1.1' fill='%233a2410'/%3E%3C/svg%3E");
+  /* aged-paper artwork for the home parchment and the cheat-sheet callouts: the torn outline (used as a mask)
+     and its pale fibre edge, stains, foxing, and a wax seal. All inline SVG. */
+  --pp-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .014' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .43  0 0 0 0 .27  0 0 0 0 .09  1.15 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --pp-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .035' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40  0 0 0 0 .26  0 0 0 0 .10  .8 0 0 0 -.30'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --pp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .23 0 0 0 0 .08 .9 0 0 0 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pp-foxing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='240'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.45'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Ccircle cx='13.7' cy='33.2' r='1.15' fill='%237c4a16' fill-opacity='0.34'/%3E%3Ccircle cx='72.4' cy='33.2' r='0.92' fill='%237c4a16' fill-opacity='0.36'/%3E%3Ccircle cx='76.4' cy='173.9' r='1.53' fill='%237c4a16' fill-opacity='0.21'/%3E%3Ccircle cx='256.5' cy='108.3' r='1.18' fill='%237c4a16' fill-opacity='0.42'/%3E%3Ccircle cx='51.2' cy='12.6' r='1.92' fill='%237c4a16' fill-opacity='0.28'/%3E%3Ccircle cx='100.1' cy='82.0' r='1.11' fill='%237c4a16' fill-opacity='0.41'/%3E%3Ccircle cx='105.6' cy='56.6' r='1.42' fill='%237c4a16' fill-opacity='0.31'/%3E%3Ccircle cx='450.5' cy='195.9' r='1.10' fill='%237c4a16' fill-opacity='0.23'/%3E%3Ccircle cx='396.1' cy='229.5' r='0.64' fill='%237c4a16' fill-opacity='0.36'/%3E%3Ccircle cx='410.9' cy='153.9' r='0.91' fill='%237c4a16' fill-opacity='0.37'/%3E%3Ccircle cx='346.6' cy='51.4' r='1.50' fill='%237c4a16' fill-opacity='0.23'/%3E%3Ccircle cx='27.2' cy='83.3' r='1.07' fill='%237c4a16' fill-opacity='0.28'/%3E%3Ccircle cx='308.1' cy='195.3' r='1.95' fill='%237c4a16' fill-opacity='0.41'/%3E%3Ccircle cx='469.0' cy='184.9' r='1.03' fill='%237c4a16' fill-opacity='0.22'/%3E%3Ccircle cx='297.4' cy='130.3' r='1.54' fill='%237c4a16' fill-opacity='0.20'/%3E%3Ccircle cx='97.5' cy='214.3' r='1.44' fill='%237c4a16' fill-opacity='0.35'/%3E%3Ccircle cx='52.4' cy='97.4' r='1.87' fill='%237c4a16' fill-opacity='0.34'/%3E%3Ccircle cx='468.1' cy='52.1' r='1.24' fill='%237c4a16' fill-opacity='0.37'/%3E%3Ccircle cx='214.3' cy='184.7' r='1.39' fill='%237c4a16' fill-opacity='0.21'/%3E%3Ccircle cx='53.9' cy='228.2' r='0.77' fill='%237c4a16' fill-opacity='0.23'/%3E%3Ccircle cx='163.5' cy='167.8' r='1.80' fill='%237c4a16' fill-opacity='0.29'/%3E%3Ccircle cx='239.1' cy='184.6' r='0.99' fill='%237c4a16' fill-opacity='0.27'/%3E%3Ccircle cx='292.3' cy='150.5' r='0.65' fill='%237c4a16' fill-opacity='0.21'/%3E%3Ccircle cx='72.0' cy='170.4' r='1.57' fill='%237c4a16' fill-opacity='0.41'/%3E%3Ccircle cx='364.1' cy='65.1' r='1.67' fill='%237c4a16' fill-opacity='0.42'/%3E%3Ccircle cx='169.8' cy='10.5' r='1.13' fill='%237c4a16' fill-opacity='0.25'/%3E%3Ccircle cx='89.7' cy='18.1' r='0.77' fill='%237c4a16' fill-opacity='0.39'/%3E%3Ccircle cx='31.2' cy='145.5' r='0.89' fill='%237c4a16' fill-opacity='0.23'/%3E%3Ccircle cx='388.8' cy='74.9' r='0.86' fill='%237c4a16' fill-opacity='0.29'/%3E%3Ccircle cx='330.4' cy='125.5' r='1.80' fill='%237c4a16' fill-opacity='0.28'/%3E%3Ccircle cx='251.2' cy='168.6' r='1.25' fill='%237c4a16' fill-opacity='0.35'/%3E%3Ccircle cx='224.6' cy='37.9' r='0.77' fill='%237c4a16' fill-opacity='0.37'/%3E%3Ccircle cx='353.6' cy='219.2' r='1.57' fill='%237c4a16' fill-opacity='0.32'/%3E%3Ccircle cx='85.1' cy='199.1' r='0.77' fill='%237c4a16' fill-opacity='0.28'/%3E%3Ccircle cx='98.7' cy='67.6' r='0.84' fill='%237c4a16' fill-opacity='0.31'/%3E%3Ccircle cx='85.8' cy='47.9' r='0.77' fill='%237c4a16' fill-opacity='0.39'/%3E%3Ccircle cx='87.5' cy='41.3' r='0.54' fill='%237c4a16' fill-opacity='0.35'/%3E%3Ccircle cx='98.6' cy='55.3' r='0.72' fill='%237c4a16' fill-opacity='0.40'/%3E%3Ccircle cx='80.7' cy='67.6' r='1.40' fill='%237c4a16' fill-opacity='0.30'/%3E%3Ccircle cx='93.1' cy='66.6' r='0.88' fill='%237c4a16' fill-opacity='0.37'/%3E%3Ccircle cx='73.7' cy='72.6' r='0.57' fill='%237c4a16' fill-opacity='0.26'/%3E%3Ccircle cx='78.7' cy='51.9' r='1.05' fill='%237c4a16' fill-opacity='0.43'/%3E%3Ccircle cx='88.5' cy='66.2' r='0.54' fill='%237c4a16' fill-opacity='0.32'/%3E%3Ccircle cx='345.4' cy='180.8' r='0.51' fill='%237c4a16' fill-opacity='0.20'/%3E%3Ccircle cx='332.9' cy='181.5' r='0.83' fill='%237c4a16' fill-opacity='0.43'/%3E%3Ccircle cx='337.5' cy='165.1' r='1.35' fill='%237c4a16' fill-opacity='0.26'/%3E%3Ccircle cx='328.6' cy='158.1' r='1.10' fill='%237c4a16' fill-opacity='0.28'/%3E%3Ccircle cx='365.1' cy='177.4' r='0.71' fill='%237c4a16' fill-opacity='0.29'/%3E%3Ccircle cx='317.9' cy='163.7' r='1.24' fill='%237c4a16' fill-opacity='0.33'/%3E%3Ccircle cx='357.6' cy='163.3' r='0.93' fill='%237c4a16' fill-opacity='0.37'/%3E%3Ccircle cx='340.7' cy='167.6' r='0.95' fill='%237c4a16' fill-opacity='0.41'/%3E%3Ccircle cx='351.1' cy='185.6' r='0.55' fill='%237c4a16' fill-opacity='0.44'/%3E%3Ccircle cx='405.0' cy='31.9' r='1.58' fill='%237c4a16' fill-opacity='0.40'/%3E%3Ccircle cx='419.8' cy='42.9' r='1.04' fill='%237c4a16' fill-opacity='0.45'/%3E%3Ccircle cx='412.8' cy='42.4' r='0.84' fill='%237c4a16' fill-opacity='0.21'/%3E%3Ccircle cx='395.4' cy='46.7' r='0.98' fill='%237c4a16' fill-opacity='0.24'/%3E%3Ccircle cx='435.0' cy='42.6' r='0.98' fill='%237c4a16' fill-opacity='0.32'/%3E%3Ccircle cx='388.9' cy='42.1' r='1.49' fill='%237c4a16' fill-opacity='0.41'/%3E%3Ccircle cx='408.2' cy='31.0' r='0.69' fill='%237c4a16' fill-opacity='0.22'/%3E%3Ccircle cx='413.0' cy='37.3' r='1.13' fill='%237c4a16' fill-opacity='0.43'/%3E%3Ccircle cx='403.9' cy='48.9' r='0.96' fill='%237c4a16' fill-opacity='0.44'/%3E%3C/g%3E%3C/svg%3E");
+  --pp-stain-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cfilter id='r'%3E%3CfeGaussianBlur stdDeviation='1.3'/%3E%3C/filter%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3C/filter%3E%3Cg filter='url(%23d)'%3E%3Cellipse cx='72' cy='58' rx='58' ry='40' fill='%238a5a1e' fill-opacity='.22' filter='url(%23b)'/%3E%3Cellipse cx='72' cy='58' rx='52' ry='35' fill='none' stroke='%236e4413' stroke-opacity='.30' stroke-width='3' filter='url(%23r)'/%3E%3C/g%3E%3Cellipse cx='188' cy='30' rx='34' ry='22' fill='%238a5a1e' fill-opacity='.12' filter='url(%23b)'/%3E%3C/svg%3E");
+  --pp-stain-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='170'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='10'/%3E%3C/filter%3E%3Cfilter id='r'%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='8'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9'/%3E%3C/filter%3E%3Cellipse cx='226' cy='128' rx='64' ry='38' fill='%238a5a1e' fill-opacity='.20' filter='url(%23b)'/%3E%3Cg filter='url(%23d)'%3E%3Ccircle cx='214' cy='112' r='30' fill='%238a5a1e' fill-opacity='.07'/%3E%3Ccircle cx='214' cy='112' r='30' fill='none' stroke='%235f3a0f' stroke-opacity='.34' stroke-width='3.2' filter='url(%23r)'/%3E%3Ccircle cx='214' cy='112' r='24' fill='none' stroke='%235f3a0f' stroke-opacity='.10' stroke-width='1.4'/%3E%3C/g%3E%3Cellipse cx='60' cy='140' rx='40' ry='20' fill='%238a5a1e' fill-opacity='.12' filter='url(%23b)'/%3E%3C/svg%3E");
+  --pp-torn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M5.1 4.91 L10.1 5.27 L15.1 5.71 L20.1 5.70 L25.0 5.36 L30.0 3.96 L35.0 3.87 L40.0 3.21 L45.0 2.23 L50.0 2.14 L55.0 3.10 L59.9 3.03 L64.9 2.29 L69.9 2.04 L74.9 2.34 L79.9 1.40 L84.9 1.99 L89.8 1.72 L94.8 2.81 L99.8 2.38 L104.8 2.80 L109.8 2.72 L114.8 1.76 L119.7 1.67 L124.7 1.15 L129.7 1.02 L134.7 1.17 L139.7 0.83 L144.7 1.01 L149.6 2.11 L154.6 1.30 L159.6 1.25 L164.6 1.78 L169.6 1.86 L174.6 2.50 L179.5 2.41 L184.5 3.57 L189.5 3.67 L194.5 4.43 L199.5 3.41 L204.5 3.05 L209.5 2.61 L214.4 2.31 L219.4 2.58 L224.4 2.04 L229.4 1.96 L234.4 2.71 L239.4 2.11 L244.3 1.74 L249.3 1.51 L254.3 1.22 L259.3 1.83 L264.3 2.13 L269.3 3.08 L274.2 5.39 L279.2 3.72 L284.2 3.16 L289.2 2.44 L294.2 2.64 L299.2 1.96 L304.1 1.61 L309.1 2.30 L314.1 1.82 L319.1 2.61 L324.1 2.65 L329.1 1.94 L334.0 1.81 L339.0 2.18 L344.0 2.15 L349.0 2.34 L354.0 3.32 L359.0 4.10 L364.0 5.07 L368.9 5.38 L373.9 6.20 L378.9 4.45 L383.9 4.33 L388.9 4.03 L393.9 4.12 L398.8 4.61 L403.8 4.92 L408.8 4.22 L413.8 6.20 L418.8 4.40 L423.8 3.43 L428.7 3.67 L433.7 3.63 L438.7 4.23 L443.7 4.12 L448.7 5.15 L453.7 5.43 L458.6 5.13 L463.6 4.38 L468.6 4.39 L473.6 3.81 L478.6 3.26 L483.6 2.89 L488.5 3.18 L493.5 2.90 L498.5 2.53 L503.5 2.34 L508.5 1.85 L513.5 1.38 L518.4 2.19 L523.4 2.17 L528.4 2.96 L533.4 2.86 L538.4 3.87 L543.4 3.40 L548.4 3.68 L553.3 3.94 L558.3 3.06 L563.3 3.32 L568.3 3.62 L573.3 3.33 L578.3 4.00 L583.2 3.29 L588.2 3.06 L593.2 3.21 L598.2 1.92 L603.2 2.67 L608.2 2.08 L613.1 4.91 L618.1 2.70 L623.1 3.30 L628.1 3.51 L633.1 2.94 L638.1 2.92 L643.0 2.43 L648.0 2.09 L653.0 2.96 L658.0 2.61 L663.0 2.74 L668.0 2.28 L672.9 2.35 L677.9 1.66 L682.9 1.04 L687.9 0.75 L692.9 0.70 L697.9 0.70 L702.9 0.70 L707.8 0.75 L712.8 1.79 L717.8 2.31 L722.8 2.24 L727.8 1.65 L732.8 1.65 L737.7 2.46 L742.7 2.37 L747.7 2.95 L752.7 2.66 L757.7 2.76 L762.7 2.76 L767.6 2.40 L772.6 2.40 L777.6 2.25 L782.6 2.44 L787.6 3.10 L792.6 3.72 L797.5 5.42 L802.5 3.53 L807.5 4.53 L812.5 4.14 L817.5 4.45 L822.5 4.48 L827.4 3.98 L832.4 4.75 L837.4 4.62 L842.4 4.33 L847.4 3.77 L852.4 3.53 L857.4 2.95 L862.3 2.35 L867.3 1.88 L872.3 2.31 L877.3 2.66 L882.3 3.51 L887.3 3.70 L892.2 3.10 L897.2 2.93 L902.2 2.78 L907.2 3.60 L912.2 3.82 L917.2 4.06 L922.1 4.29 L927.1 4.52 L932.1 4.05 L937.1 3.93 L942.1 3.12 L947.1 2.58 L952.0 2.64 L957.0 3.41 L962.0 3.28 L967.0 4.26 L972.0 4.07 L977.0 4.72 L981.9 4.77 L986.9 4.46 L991.9 3.76 L996.9 4.84 L996.9 4.84 L996.7 6.97 L996.9 9.11 L997.7 11.24 L998.5 13.38 L998.2 15.51 L998.3 17.65 L997.8 19.79 L997.8 21.92 L997.2 24.06 L997.1 26.19 L995.9 28.33 L994.2 30.46 L994.8 32.60 L996.0 34.73 L998.0 36.87 L996.5 39.01 L995.2 41.14 L997.8 43.28 L998.3 45.41 L998.1 47.55 L997.6 49.68 L997.4 51.82 L996.0 53.96 L996.8 56.09 L997.5 58.23 L998.0 60.36 L996.6 62.50 L995.3 64.63 L994.7 66.77 L995.6 68.90 L996.7 71.04 L998.4 73.18 L998.9 75.31 L998.6 77.45 L998.0 79.58 L995.5 81.72 L998.0 83.85 L996.7 85.99 L995.4 88.13 L994.7 90.26 L995.0 92.40 L994.2 94.53 L997.8 96.67 L997.8 96.67 L992.8 97.16 L987.8 97.85 L982.8 98.03 L977.8 97.06 L972.8 97.33 L967.8 96.61 L962.8 96.72 L957.8 97.52 L952.8 96.88 L947.8 96.62 L942.8 96.05 L937.8 93.80 L932.8 95.62 L927.8 95.76 L922.8 97.05 L917.8 96.47 L912.8 95.97 L907.8 96.20 L902.8 96.19 L897.8 96.15 L892.9 95.82 L887.9 96.45 L882.9 95.46 L877.9 95.21 L872.9 94.74 L867.9 93.80 L862.9 95.46 L857.9 95.67 L852.9 97.27 L847.9 97.72 L842.9 98.17 L837.9 97.89 L832.9 96.84 L827.9 98.52 L822.9 98.48 L817.9 99.30 L812.9 99.30 L807.9 98.27 L802.9 97.51 L797.9 97.23 L792.9 97.00 L787.9 97.42 L782.9 98.02 L777.9 97.43 L772.9 97.66 L767.9 97.84 L762.9 97.18 L757.9 97.44 L752.9 98.38 L747.9 95.87 L742.9 97.75 L737.9 97.57 L732.9 96.40 L727.9 96.13 L722.9 96.05 L717.9 97.32 L712.9 96.95 L707.9 96.85 L702.9 96.57 L697.9 96.79 L692.9 97.77 L687.9 98.41 L682.9 97.99 L677.9 98.63 L672.9 98.80 L667.9 97.56 L662.9 97.50 L657.9 96.72 L652.9 96.45 L647.9 96.31 L642.9 96.12 L637.9 95.59 L632.9 94.85 L627.9 94.26 L622.9 94.42 L617.9 95.05 L612.9 96.14 L607.9 95.84 L602.9 95.59 L597.9 95.38 L592.9 95.20 L587.9 93.80 L582.9 95.57 L577.9 96.17 L572.9 96.49 L567.9 96.23 L562.9 95.86 L557.9 94.91 L552.9 95.32 L547.9 96.44 L542.9 97.86 L537.9 98.35 L532.9 98.39 L527.9 97.43 L523.0 97.79 L518.0 98.43 L513.0 98.14 L508.0 98.20 L503.0 98.41 L498.0 97.57 L493.0 96.43 L488.0 96.03 L483.0 94.65 L478.0 97.16 L473.0 97.37 L468.0 97.11 L463.0 97.35 L458.0 97.34 L453.0 97.19 L448.0 97.77 L443.0 98.02 L438.0 98.82 L433.0 96.73 L428.0 98.17 L423.0 97.48 L418.0 96.86 L413.0 97.06 L408.0 97.42 L403.0 98.41 L398.0 97.93 L393.0 97.70 L388.0 98.31 L383.0 97.83 L378.0 98.21 L373.0 99.14 L368.0 99.17 L363.0 99.02 L358.0 97.32 L353.0 97.52 L348.0 96.70 L343.0 94.83 L338.0 96.27 L333.0 96.07 L328.0 93.80 L323.0 94.62 L318.0 95.01 L313.0 94.75 L308.0 95.19 L303.0 95.73 L298.0 96.28 L293.0 97.02 L288.0 96.61 L283.0 95.73 L278.0 94.19 L273.0 95.90 L268.0 96.35 L263.0 97.00 L258.0 96.16 L253.0 95.44 L248.0 95.21 L243.0 96.08 L238.0 96.25 L233.0 97.15 L228.0 97.05 L223.0 97.50 L218.0 97.57 L213.0 97.16 L208.0 96.51 L203.0 97.36 L198.0 96.64 L193.0 96.29 L188.0 96.36 L183.0 95.32 L178.0 94.77 L173.0 95.58 L168.0 95.70 L163.0 96.87 L158.0 97.06 L153.1 96.94 L148.1 97.29 L143.1 97.83 L138.1 97.64 L133.1 98.93 L128.1 99.30 L123.1 99.06 L118.1 98.77 L113.1 97.60 L108.1 97.40 L103.1 97.77 L98.1 98.26 L93.1 96.32 L88.1 98.02 L83.1 98.29 L78.1 97.62 L73.1 98.03 L68.1 97.94 L63.1 98.10 L58.1 98.86 L53.1 97.66 L48.1 97.61 L43.1 96.21 L38.1 95.81 L33.1 95.59 L28.1 96.28 L23.1 96.26 L18.1 96.28 L13.1 95.24 L8.1 95.96 L3.1 94.71 L3.1 94.71 L2.4 92.62 L2.4 90.53 L4.5 88.44 L3.8 86.35 L2.9 84.27 L3.9 82.18 L6.6 80.09 L4.4 78.00 L3.6 75.91 L1.7 73.82 L1.2 71.74 L1.9 69.65 L2.2 67.56 L1.5 65.47 L0.8 63.38 L1.3 61.29 L3.3 59.21 L4.0 57.12 L4.3 55.03 L3.7 52.94 L3.3 50.85 L5.9 48.76 L3.7 46.67 L3.2 44.59 L2.1 42.50 L3.4 40.41 L4.3 38.32 L4.2 36.23 L3.5 34.14 L2.3 32.06 L3.2 29.97 L3.4 27.88 L2.5 25.79 L1.2 23.70 L0.5 21.61 L0.6 19.53 L2.9 17.44 L3.1 15.35 L2.8 13.26 L2.4 11.17 L3.6 9.08 L5.9 7.00 L5.1 4.91 Z'/%3E%3C/svg%3E");
+  --pp-torn-fringe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M5.1 4.91 L10.1 5.27 L15.1 5.71 L20.1 5.70 L25.0 5.36 L30.0 3.96 L35.0 3.87 L40.0 3.21 L45.0 2.23 L50.0 2.14 L55.0 3.10 L59.9 3.03 L64.9 2.29 L69.9 2.04 L74.9 2.34 L79.9 1.40 L84.9 1.99 L89.8 1.72 L94.8 2.81 L99.8 2.38 L104.8 2.80 L109.8 2.72 L114.8 1.76 L119.7 1.67 L124.7 1.15 L129.7 1.02 L134.7 1.17 L139.7 0.83 L144.7 1.01 L149.6 2.11 L154.6 1.30 L159.6 1.25 L164.6 1.78 L169.6 1.86 L174.6 2.50 L179.5 2.41 L184.5 3.57 L189.5 3.67 L194.5 4.43 L199.5 3.41 L204.5 3.05 L209.5 2.61 L214.4 2.31 L219.4 2.58 L224.4 2.04 L229.4 1.96 L234.4 2.71 L239.4 2.11 L244.3 1.74 L249.3 1.51 L254.3 1.22 L259.3 1.83 L264.3 2.13 L269.3 3.08 L274.2 5.39 L279.2 3.72 L284.2 3.16 L289.2 2.44 L294.2 2.64 L299.2 1.96 L304.1 1.61 L309.1 2.30 L314.1 1.82 L319.1 2.61 L324.1 2.65 L329.1 1.94 L334.0 1.81 L339.0 2.18 L344.0 2.15 L349.0 2.34 L354.0 3.32 L359.0 4.10 L364.0 5.07 L368.9 5.38 L373.9 6.20 L378.9 4.45 L383.9 4.33 L388.9 4.03 L393.9 4.12 L398.8 4.61 L403.8 4.92 L408.8 4.22 L413.8 6.20 L418.8 4.40 L423.8 3.43 L428.7 3.67 L433.7 3.63 L438.7 4.23 L443.7 4.12 L448.7 5.15 L453.7 5.43 L458.6 5.13 L463.6 4.38 L468.6 4.39 L473.6 3.81 L478.6 3.26 L483.6 2.89 L488.5 3.18 L493.5 2.90 L498.5 2.53 L503.5 2.34 L508.5 1.85 L513.5 1.38 L518.4 2.19 L523.4 2.17 L528.4 2.96 L533.4 2.86 L538.4 3.87 L543.4 3.40 L548.4 3.68 L553.3 3.94 L558.3 3.06 L563.3 3.32 L568.3 3.62 L573.3 3.33 L578.3 4.00 L583.2 3.29 L588.2 3.06 L593.2 3.21 L598.2 1.92 L603.2 2.67 L608.2 2.08 L613.1 4.91 L618.1 2.70 L623.1 3.30 L628.1 3.51 L633.1 2.94 L638.1 2.92 L643.0 2.43 L648.0 2.09 L653.0 2.96 L658.0 2.61 L663.0 2.74 L668.0 2.28 L672.9 2.35 L677.9 1.66 L682.9 1.04 L687.9 0.75 L692.9 0.70 L697.9 0.70 L702.9 0.70 L707.8 0.75 L712.8 1.79 L717.8 2.31 L722.8 2.24 L727.8 1.65 L732.8 1.65 L737.7 2.46 L742.7 2.37 L747.7 2.95 L752.7 2.66 L757.7 2.76 L762.7 2.76 L767.6 2.40 L772.6 2.40 L777.6 2.25 L782.6 2.44 L787.6 3.10 L792.6 3.72 L797.5 5.42 L802.5 3.53 L807.5 4.53 L812.5 4.14 L817.5 4.45 L822.5 4.48 L827.4 3.98 L832.4 4.75 L837.4 4.62 L842.4 4.33 L847.4 3.77 L852.4 3.53 L857.4 2.95 L862.3 2.35 L867.3 1.88 L872.3 2.31 L877.3 2.66 L882.3 3.51 L887.3 3.70 L892.2 3.10 L897.2 2.93 L902.2 2.78 L907.2 3.60 L912.2 3.82 L917.2 4.06 L922.1 4.29 L927.1 4.52 L932.1 4.05 L937.1 3.93 L942.1 3.12 L947.1 2.58 L952.0 2.64 L957.0 3.41 L962.0 3.28 L967.0 4.26 L972.0 4.07 L977.0 4.72 L981.9 4.77 L986.9 4.46 L991.9 3.76 L996.9 4.84 L996.9 4.84 L996.7 6.97 L996.9 9.11 L997.7 11.24 L998.5 13.38 L998.2 15.51 L998.3 17.65 L997.8 19.79 L997.8 21.92 L997.2 24.06 L997.1 26.19 L995.9 28.33 L994.2 30.46 L994.8 32.60 L996.0 34.73 L998.0 36.87 L996.5 39.01 L995.2 41.14 L997.8 43.28 L998.3 45.41 L998.1 47.55 L997.6 49.68 L997.4 51.82 L996.0 53.96 L996.8 56.09 L997.5 58.23 L998.0 60.36 L996.6 62.50 L995.3 64.63 L994.7 66.77 L995.6 68.90 L996.7 71.04 L998.4 73.18 L998.9 75.31 L998.6 77.45 L998.0 79.58 L995.5 81.72 L998.0 83.85 L996.7 85.99 L995.4 88.13 L994.7 90.26 L995.0 92.40 L994.2 94.53 L997.8 96.67 L997.8 96.67 L992.8 97.16 L987.8 97.85 L982.8 98.03 L977.8 97.06 L972.8 97.33 L967.8 96.61 L962.8 96.72 L957.8 97.52 L952.8 96.88 L947.8 96.62 L942.8 96.05 L937.8 93.80 L932.8 95.62 L927.8 95.76 L922.8 97.05 L917.8 96.47 L912.8 95.97 L907.8 96.20 L902.8 96.19 L897.8 96.15 L892.9 95.82 L887.9 96.45 L882.9 95.46 L877.9 95.21 L872.9 94.74 L867.9 93.80 L862.9 95.46 L857.9 95.67 L852.9 97.27 L847.9 97.72 L842.9 98.17 L837.9 97.89 L832.9 96.84 L827.9 98.52 L822.9 98.48 L817.9 99.30 L812.9 99.30 L807.9 98.27 L802.9 97.51 L797.9 97.23 L792.9 97.00 L787.9 97.42 L782.9 98.02 L777.9 97.43 L772.9 97.66 L767.9 97.84 L762.9 97.18 L757.9 97.44 L752.9 98.38 L747.9 95.87 L742.9 97.75 L737.9 97.57 L732.9 96.40 L727.9 96.13 L722.9 96.05 L717.9 97.32 L712.9 96.95 L707.9 96.85 L702.9 96.57 L697.9 96.79 L692.9 97.77 L687.9 98.41 L682.9 97.99 L677.9 98.63 L672.9 98.80 L667.9 97.56 L662.9 97.50 L657.9 96.72 L652.9 96.45 L647.9 96.31 L642.9 96.12 L637.9 95.59 L632.9 94.85 L627.9 94.26 L622.9 94.42 L617.9 95.05 L612.9 96.14 L607.9 95.84 L602.9 95.59 L597.9 95.38 L592.9 95.20 L587.9 93.80 L582.9 95.57 L577.9 96.17 L572.9 96.49 L567.9 96.23 L562.9 95.86 L557.9 94.91 L552.9 95.32 L547.9 96.44 L542.9 97.86 L537.9 98.35 L532.9 98.39 L527.9 97.43 L523.0 97.79 L518.0 98.43 L513.0 98.14 L508.0 98.20 L503.0 98.41 L498.0 97.57 L493.0 96.43 L488.0 96.03 L483.0 94.65 L478.0 97.16 L473.0 97.37 L468.0 97.11 L463.0 97.35 L458.0 97.34 L453.0 97.19 L448.0 97.77 L443.0 98.02 L438.0 98.82 L433.0 96.73 L428.0 98.17 L423.0 97.48 L418.0 96.86 L413.0 97.06 L408.0 97.42 L403.0 98.41 L398.0 97.93 L393.0 97.70 L388.0 98.31 L383.0 97.83 L378.0 98.21 L373.0 99.14 L368.0 99.17 L363.0 99.02 L358.0 97.32 L353.0 97.52 L348.0 96.70 L343.0 94.83 L338.0 96.27 L333.0 96.07 L328.0 93.80 L323.0 94.62 L318.0 95.01 L313.0 94.75 L308.0 95.19 L303.0 95.73 L298.0 96.28 L293.0 97.02 L288.0 96.61 L283.0 95.73 L278.0 94.19 L273.0 95.90 L268.0 96.35 L263.0 97.00 L258.0 96.16 L253.0 95.44 L248.0 95.21 L243.0 96.08 L238.0 96.25 L233.0 97.15 L228.0 97.05 L223.0 97.50 L218.0 97.57 L213.0 97.16 L208.0 96.51 L203.0 97.36 L198.0 96.64 L193.0 96.29 L188.0 96.36 L183.0 95.32 L178.0 94.77 L173.0 95.58 L168.0 95.70 L163.0 96.87 L158.0 97.06 L153.1 96.94 L148.1 97.29 L143.1 97.83 L138.1 97.64 L133.1 98.93 L128.1 99.30 L123.1 99.06 L118.1 98.77 L113.1 97.60 L108.1 97.40 L103.1 97.77 L98.1 98.26 L93.1 96.32 L88.1 98.02 L83.1 98.29 L78.1 97.62 L73.1 98.03 L68.1 97.94 L63.1 98.10 L58.1 98.86 L53.1 97.66 L48.1 97.61 L43.1 96.21 L38.1 95.81 L33.1 95.59 L28.1 96.28 L23.1 96.26 L18.1 96.28 L13.1 95.24 L8.1 95.96 L3.1 94.71 L3.1 94.71 L2.4 92.62 L2.4 90.53 L4.5 88.44 L3.8 86.35 L2.9 84.27 L3.9 82.18 L6.6 80.09 L4.4 78.00 L3.6 75.91 L1.7 73.82 L1.2 71.74 L1.9 69.65 L2.2 67.56 L1.5 65.47 L0.8 63.38 L1.3 61.29 L3.3 59.21 L4.0 57.12 L4.3 55.03 L3.7 52.94 L3.3 50.85 L5.9 48.76 L3.7 46.67 L3.2 44.59 L2.1 42.50 L3.4 40.41 L4.3 38.32 L4.2 36.23 L3.5 34.14 L2.3 32.06 L3.2 29.97 L3.4 27.88 L2.5 25.79 L1.2 23.70 L0.5 21.61 L0.6 19.53 L2.9 17.44 L3.1 15.35 L2.8 13.26 L2.4 11.17 L3.6 9.08 L5.9 7.00 L5.1 4.91 Z' fill='none' stroke='%23fff6dc' stroke-opacity='.6' stroke-width='2.2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M5.1 4.91 L10.1 5.27 L15.1 5.71 L20.1 5.70 L25.0 5.36 L30.0 3.96 L35.0 3.87 L40.0 3.21 L45.0 2.23 L50.0 2.14 L55.0 3.10 L59.9 3.03 L64.9 2.29 L69.9 2.04 L74.9 2.34 L79.9 1.40 L84.9 1.99 L89.8 1.72 L94.8 2.81 L99.8 2.38 L104.8 2.80 L109.8 2.72 L114.8 1.76 L119.7 1.67 L124.7 1.15 L129.7 1.02 L134.7 1.17 L139.7 0.83 L144.7 1.01 L149.6 2.11 L154.6 1.30 L159.6 1.25 L164.6 1.78 L169.6 1.86 L174.6 2.50 L179.5 2.41 L184.5 3.57 L189.5 3.67 L194.5 4.43 L199.5 3.41 L204.5 3.05 L209.5 2.61 L214.4 2.31 L219.4 2.58 L224.4 2.04 L229.4 1.96 L234.4 2.71 L239.4 2.11 L244.3 1.74 L249.3 1.51 L254.3 1.22 L259.3 1.83 L264.3 2.13 L269.3 3.08 L274.2 5.39 L279.2 3.72 L284.2 3.16 L289.2 2.44 L294.2 2.64 L299.2 1.96 L304.1 1.61 L309.1 2.30 L314.1 1.82 L319.1 2.61 L324.1 2.65 L329.1 1.94 L334.0 1.81 L339.0 2.18 L344.0 2.15 L349.0 2.34 L354.0 3.32 L359.0 4.10 L364.0 5.07 L368.9 5.38 L373.9 6.20 L378.9 4.45 L383.9 4.33 L388.9 4.03 L393.9 4.12 L398.8 4.61 L403.8 4.92 L408.8 4.22 L413.8 6.20 L418.8 4.40 L423.8 3.43 L428.7 3.67 L433.7 3.63 L438.7 4.23 L443.7 4.12 L448.7 5.15 L453.7 5.43 L458.6 5.13 L463.6 4.38 L468.6 4.39 L473.6 3.81 L478.6 3.26 L483.6 2.89 L488.5 3.18 L493.5 2.90 L498.5 2.53 L503.5 2.34 L508.5 1.85 L513.5 1.38 L518.4 2.19 L523.4 2.17 L528.4 2.96 L533.4 2.86 L538.4 3.87 L543.4 3.40 L548.4 3.68 L553.3 3.94 L558.3 3.06 L563.3 3.32 L568.3 3.62 L573.3 3.33 L578.3 4.00 L583.2 3.29 L588.2 3.06 L593.2 3.21 L598.2 1.92 L603.2 2.67 L608.2 2.08 L613.1 4.91 L618.1 2.70 L623.1 3.30 L628.1 3.51 L633.1 2.94 L638.1 2.92 L643.0 2.43 L648.0 2.09 L653.0 2.96 L658.0 2.61 L663.0 2.74 L668.0 2.28 L672.9 2.35 L677.9 1.66 L682.9 1.04 L687.9 0.75 L692.9 0.70 L697.9 0.70 L702.9 0.70 L707.8 0.75 L712.8 1.79 L717.8 2.31 L722.8 2.24 L727.8 1.65 L732.8 1.65 L737.7 2.46 L742.7 2.37 L747.7 2.95 L752.7 2.66 L757.7 2.76 L762.7 2.76 L767.6 2.40 L772.6 2.40 L777.6 2.25 L782.6 2.44 L787.6 3.10 L792.6 3.72 L797.5 5.42 L802.5 3.53 L807.5 4.53 L812.5 4.14 L817.5 4.45 L822.5 4.48 L827.4 3.98 L832.4 4.75 L837.4 4.62 L842.4 4.33 L847.4 3.77 L852.4 3.53 L857.4 2.95 L862.3 2.35 L867.3 1.88 L872.3 2.31 L877.3 2.66 L882.3 3.51 L887.3 3.70 L892.2 3.10 L897.2 2.93 L902.2 2.78 L907.2 3.60 L912.2 3.82 L917.2 4.06 L922.1 4.29 L927.1 4.52 L932.1 4.05 L937.1 3.93 L942.1 3.12 L947.1 2.58 L952.0 2.64 L957.0 3.41 L962.0 3.28 L967.0 4.26 L972.0 4.07 L977.0 4.72 L981.9 4.77 L986.9 4.46 L991.9 3.76 L996.9 4.84 L996.9 4.84 L996.7 6.97 L996.9 9.11 L997.7 11.24 L998.5 13.38 L998.2 15.51 L998.3 17.65 L997.8 19.79 L997.8 21.92 L997.2 24.06 L997.1 26.19 L995.9 28.33 L994.2 30.46 L994.8 32.60 L996.0 34.73 L998.0 36.87 L996.5 39.01 L995.2 41.14 L997.8 43.28 L998.3 45.41 L998.1 47.55 L997.6 49.68 L997.4 51.82 L996.0 53.96 L996.8 56.09 L997.5 58.23 L998.0 60.36 L996.6 62.50 L995.3 64.63 L994.7 66.77 L995.6 68.90 L996.7 71.04 L998.4 73.18 L998.9 75.31 L998.6 77.45 L998.0 79.58 L995.5 81.72 L998.0 83.85 L996.7 85.99 L995.4 88.13 L994.7 90.26 L995.0 92.40 L994.2 94.53 L997.8 96.67 L997.8 96.67 L992.8 97.16 L987.8 97.85 L982.8 98.03 L977.8 97.06 L972.8 97.33 L967.8 96.61 L962.8 96.72 L957.8 97.52 L952.8 96.88 L947.8 96.62 L942.8 96.05 L937.8 93.80 L932.8 95.62 L927.8 95.76 L922.8 97.05 L917.8 96.47 L912.8 95.97 L907.8 96.20 L902.8 96.19 L897.8 96.15 L892.9 95.82 L887.9 96.45 L882.9 95.46 L877.9 95.21 L872.9 94.74 L867.9 93.80 L862.9 95.46 L857.9 95.67 L852.9 97.27 L847.9 97.72 L842.9 98.17 L837.9 97.89 L832.9 96.84 L827.9 98.52 L822.9 98.48 L817.9 99.30 L812.9 99.30 L807.9 98.27 L802.9 97.51 L797.9 97.23 L792.9 97.00 L787.9 97.42 L782.9 98.02 L777.9 97.43 L772.9 97.66 L767.9 97.84 L762.9 97.18 L757.9 97.44 L752.9 98.38 L747.9 95.87 L742.9 97.75 L737.9 97.57 L732.9 96.40 L727.9 96.13 L722.9 96.05 L717.9 97.32 L712.9 96.95 L707.9 96.85 L702.9 96.57 L697.9 96.79 L692.9 97.77 L687.9 98.41 L682.9 97.99 L677.9 98.63 L672.9 98.80 L667.9 97.56 L662.9 97.50 L657.9 96.72 L652.9 96.45 L647.9 96.31 L642.9 96.12 L637.9 95.59 L632.9 94.85 L627.9 94.26 L622.9 94.42 L617.9 95.05 L612.9 96.14 L607.9 95.84 L602.9 95.59 L597.9 95.38 L592.9 95.20 L587.9 93.80 L582.9 95.57 L577.9 96.17 L572.9 96.49 L567.9 96.23 L562.9 95.86 L557.9 94.91 L552.9 95.32 L547.9 96.44 L542.9 97.86 L537.9 98.35 L532.9 98.39 L527.9 97.43 L523.0 97.79 L518.0 98.43 L513.0 98.14 L508.0 98.20 L503.0 98.41 L498.0 97.57 L493.0 96.43 L488.0 96.03 L483.0 94.65 L478.0 97.16 L473.0 97.37 L468.0 97.11 L463.0 97.35 L458.0 97.34 L453.0 97.19 L448.0 97.77 L443.0 98.02 L438.0 98.82 L433.0 96.73 L428.0 98.17 L423.0 97.48 L418.0 96.86 L413.0 97.06 L408.0 97.42 L403.0 98.41 L398.0 97.93 L393.0 97.70 L388.0 98.31 L383.0 97.83 L378.0 98.21 L373.0 99.14 L368.0 99.17 L363.0 99.02 L358.0 97.32 L353.0 97.52 L348.0 96.70 L343.0 94.83 L338.0 96.27 L333.0 96.07 L328.0 93.80 L323.0 94.62 L318.0 95.01 L313.0 94.75 L308.0 95.19 L303.0 95.73 L298.0 96.28 L293.0 97.02 L288.0 96.61 L283.0 95.73 L278.0 94.19 L273.0 95.90 L268.0 96.35 L263.0 97.00 L258.0 96.16 L253.0 95.44 L248.0 95.21 L243.0 96.08 L238.0 96.25 L233.0 97.15 L228.0 97.05 L223.0 97.50 L218.0 97.57 L213.0 97.16 L208.0 96.51 L203.0 97.36 L198.0 96.64 L193.0 96.29 L188.0 96.36 L183.0 95.32 L178.0 94.77 L173.0 95.58 L168.0 95.70 L163.0 96.87 L158.0 97.06 L153.1 96.94 L148.1 97.29 L143.1 97.83 L138.1 97.64 L133.1 98.93 L128.1 99.30 L123.1 99.06 L118.1 98.77 L113.1 97.60 L108.1 97.40 L103.1 97.77 L98.1 98.26 L93.1 96.32 L88.1 98.02 L83.1 98.29 L78.1 97.62 L73.1 98.03 L68.1 97.94 L63.1 98.10 L58.1 98.86 L53.1 97.66 L48.1 97.61 L43.1 96.21 L38.1 95.81 L33.1 95.59 L28.1 96.28 L23.1 96.26 L18.1 96.28 L13.1 95.24 L8.1 95.96 L3.1 94.71 L3.1 94.71 L2.4 92.62 L2.4 90.53 L4.5 88.44 L3.8 86.35 L2.9 84.27 L3.9 82.18 L6.6 80.09 L4.4 78.00 L3.6 75.91 L1.7 73.82 L1.2 71.74 L1.9 69.65 L2.2 67.56 L1.5 65.47 L0.8 63.38 L1.3 61.29 L3.3 59.21 L4.0 57.12 L4.3 55.03 L3.7 52.94 L3.3 50.85 L5.9 48.76 L3.7 46.67 L3.2 44.59 L2.1 42.50 L3.4 40.41 L4.3 38.32 L4.2 36.23 L3.5 34.14 L2.3 32.06 L3.2 29.97 L3.4 27.88 L2.5 25.79 L1.2 23.70 L0.5 21.61 L0.6 19.53 L2.9 17.44 L3.1 15.35 L2.8 13.26 L2.4 11.17 L3.6 9.08 L5.9 7.00 L5.1 4.91 Z' fill='none' stroke='%236e4413' stroke-opacity='.35' stroke-width='1' vector-effect='non-scaling-stroke' transform='translate(0 0)'/%3E%3C/svg%3E");
+  --pp-wax: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='x' cx='.36' cy='.3' r='.85'%3E%3Cstop offset='0' stop-color='%23e46d60'/%3E%3Cstop offset='.45' stop-color='%23b53a37'/%3E%3Cstop offset='1' stop-color='%236d1a1c'/%3E%3C/radialGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M57.9 32.0 C58.3 34.9 57.7 38.2 56.8 41.0 C55.9 43.9 54.3 46.7 52.4 49.1 C50.5 51.6 48.3 54.1 45.6 55.6 C43.0 57.1 39.6 57.5 36.6 58.0 C33.5 58.5 30.0 59.7 27.3 58.8 C24.6 57.8 22.7 54.0 20.3 52.3 C17.9 50.5 15.0 50.1 12.7 48.2 C10.3 46.4 7.5 44.0 6.4 41.3 C5.3 38.6 6.3 35.2 6.0 32.0 C5.6 28.8 3.3 24.7 4.3 21.9 C5.3 19.1 9.4 17.1 11.9 15.2 C14.5 13.2 16.7 11.3 19.4 10.1 C22.0 8.9 24.9 8.6 27.8 8.0 C30.6 7.5 33.6 6.5 36.4 6.8 C39.3 7.1 42.6 8.0 44.9 9.7 C47.1 11.4 48.2 14.7 49.9 17.0 C51.5 19.3 53.4 21.2 54.8 23.7 C56.1 26.2 57.6 29.1 57.9 32.0 Z' fill='url(%23x)' stroke='%23561215' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='20.5' fill='none' stroke='%235a1214' stroke-opacity='.75' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='32' r='20.5' fill='none' stroke='%23f1998c' stroke-opacity='.35' stroke-width='1' transform='translate(-.7 -.7)'/%3E%3Cg transform='translate(1 1)' stroke='%234a0e11' stroke-opacity='.8' fill='%234a0e11' fill-opacity='.8'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='19.5' r='3.1' stroke-width='2.2'/%3E%3Cpath d='M32 22.7 V46 M25.5 27 H38.5' stroke-width='2.4'/%3E%3Cpath d='M32 47 C23 47 19.5 41.5 19 36.5 M32 47 C41 47 44.5 41.5 45 36.5' stroke-width='2.4'/%3E%3C/g%3E%3Cpath d='M14.5 37.8 L19 33 L22.6 38.8 Z M49.5 37.8 L45 33 L41.4 38.8 Z' stroke-linejoin='round'/%3E%3C/g%3E%3Cg stroke='%23e9786c' fill='%23e9786c'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='19.5' r='3.1' stroke-width='2.2'/%3E%3Cpath d='M32 22.7 V46 M25.5 27 H38.5' stroke-width='2.4'/%3E%3Cpath d='M32 47 C23 47 19.5 41.5 19 36.5 M32 47 C41 47 44.5 41.5 45 36.5' stroke-width='2.4'/%3E%3C/g%3E%3Cpath d='M14.5 37.8 L19 33 L22.6 38.8 Z M49.5 37.8 L45 33 L41.4 38.8 Z' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(-.5 -.6)' stroke='%23f7b4a8' stroke-opacity='.55' fill='%23f7b4a8' fill-opacity='.55'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='19.5' r='3.1' stroke-width='2.2'/%3E%3Cpath d='M32 22.7 V46 M25.5 27 H38.5' stroke-width='2.4'/%3E%3Cpath d='M32 47 C23 47 19.5 41.5 19 36.5 M32 47 C41 47 44.5 41.5 45 36.5' stroke-width='2.4'/%3E%3C/g%3E%3Cpath d='M14.5 37.8 L19 33 L22.6 38.8 Z M49.5 37.8 L45 33 L41.4 38.8 Z' stroke-linejoin='round'/%3E%3C/g%3E%3Cellipse cx='22' cy='15' rx='9' ry='4.5' fill='%23fff' fill-opacity='.22' filter='url(%23b)' transform='rotate(-30 22 15)'/%3E%3C/svg%3E");
+  /* a spyglass in the search field */
+  --pp-spyglass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(-45 12 12)' stroke='%23d9b45a' stroke-width='1.5' stroke-linejoin='round' fill='%23d9b45a' fill-opacity='.22'%3E%3Crect x='1.6' y='10.2' width='3.2' height='3.6' rx='.8'/%3E%3Crect x='4.8' y='9.2' width='5.2' height='5.6' rx='.6'/%3E%3Crect x='10' y='8.1' width='5.2' height='7.8' rx='.6'/%3E%3Crect x='15.2' y='6.4' width='6.8' height='11.2' rx='1.2'/%3E%3Cpath d='M18 8.2 V15.8' stroke-opacity='.65' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  --pp-paper-bg:
+    var(--pp-fibre),
+    var(--pp-grain),
+    var(--pp-mottle),
+    radial-gradient(120% 140% at 50% 35%, #f6ebc9 0%, #ead7a5 60%, #cfb27a 100%);
   scrollbar-color: var(--pp-tide) var(--pp-abyss);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* ---- Page ---------------------------------------------------------------- */
@@ -40,9 +76,10 @@ body {
 
 body > .container > .row > main,
 body > .container > .row > aside {
-  margin-top: 4rem;
+  margin-top: 4.4rem;
 }
 
+/* drifting doodles; placed by extra.js (same spots on every visit to a page) */
 .pp-background-images {
   position: absolute;
   top: 0;
@@ -59,8 +96,31 @@ body > .container > .row > aside {
   width: var(--pp-background-image-max-size);
   max-width: var(--pp-background-image-max-size);
   height: auto;
-  opacity: var(--pp-background-image-opacity);
+  opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--pp-image-angle));
+  transition: opacity 1.4s ease;
+}
+
+.pp-background-images.is-ready img {
+  opacity: var(--pp-background-image-opacity);
+}
+
+/* `transform` already holds the centring and rotation, so the bob uses the
+   separate `translate` property */
+@media (prefers-reduced-motion: no-preference) {
+  .pp-background-images img {
+    animation: pp-bob var(--pp-bob-duration, 18s) ease-in-out var(--pp-bob-delay, 0s) infinite alternate;
+  }
+}
+
+@keyframes pp-bob {
+  from {
+    translate: -3px -5px;
+  }
+
+  to {
+    translate: 3px 6px;
+  }
 }
 
 ::selection {
@@ -97,7 +157,7 @@ hr {
 .navbar.bg-light {
   --bs-navbar-color: var(--pp-parchment);
   --bs-navbar-hover-color: var(--pp-gold-bright);
-  --bs-navbar-active-color: var(--pp-gold);
+  --bs-navbar-active-color: var(--pp-gold-bright);
   --bs-navbar-brand-color: var(--pp-gold);
   --bs-navbar-brand-hover-color: var(--pp-gold-bright);
   --bs-navbar-toggler-border-color: rgba(242, 182, 50, 0.55);
@@ -105,21 +165,35 @@ hr {
   background-color: rgba(8, 17, 29, 0.94) !important;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(242, 182, 50, 0.4);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
-/* a rope hangs under the navbar */
+/* a rope sags under the navbar between brass rings */
 .navbar::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -6px;
-  height: 5px;
+  bottom: -17px;
+  height: 20px;
   pointer-events: none;
-  background: repeating-linear-gradient(135deg, var(--pp-rope-a) 0 4px, var(--pp-rope-b) 4px 8px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  background: var(--pp-rope) repeat-x 0 0 / 120px 20px;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+}
+
+/* One row, centred: the brand, the version, the links, the search field and the GitHub icon all sit on the
+   navbar's middle line (Bootstrap stretches list items to the tallest one, which left the search field and the
+   brand riding high). */
+@media (min-width: 992px) {
+  .navbar .navbar-collapse,
+  .navbar .navbar-nav {
+    align-items: center;
+  }
+}
+
+.navbar .navbar-nav > .nav-item {
+  display: flex;
+  align-items: center;
 }
 
 .navbar-brand {
@@ -130,9 +204,58 @@ hr {
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
 }
 
+/* a little parrot before the name */
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.95rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.5rem;
+  background: url("parrot.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* the version number is a gold pennant */
+.navbar small.nav-text.text-muted {
+  display: inline-block;
+  padding: 0.14rem 1rem 0.14rem 0.65rem;
+  background: linear-gradient(135deg, var(--pp-gold-bright), var(--pp-gold));
+  border-radius: 3px 0 0 3px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 50%, 100% 100%, 0 100%);
+  color: var(--pp-abyss) !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
 .navbar .nav-link {
+  position: relative;
   font-weight: 500;
   letter-spacing: 0.02em;
+}
+
+/* the page links: icon and label on one line */
+.navbar .navbar-nav.me-auto .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.5rem;
+  line-height: 1.5;
+}
+
+.navbar .navbar-nav.me-auto .nav-link .fa {
+  width: 1.1em;
+  margin: 0;
+  color: var(--pp-gold-dim);
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.navbar .navbar-nav.me-auto .nav-link:hover .fa,
+.navbar .navbar-nav.me-auto .nav-link:focus .fa,
+.navbar .navbar-nav.me-auto .nav-link.active .fa {
+  color: var(--pp-gold);
 }
 
 .navbar .nav-link:hover,
@@ -142,8 +265,66 @@ hr {
   color: var(--pp-gold-bright);
 }
 
+/* the GitHub mark at the right-hand end */
+.navbar .nav-link .fa-github {
+  margin: 0;
+  color: var(--pp-parchment);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.navbar .nav-link:hover .fa-github,
+.navbar .nav-link:focus .fa-github {
+  color: var(--pp-gold-bright);
+}
+
+/* the current page: gold text and a short gold underline instead of a pale pill */
+.navbar.bg-light .nav-link.active {
+  background: transparent;
+}
+
+.navbar .navbar-nav.me-auto .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pp-gold);
+}
+
 .navbar .text-muted {
   color: var(--pp-foam) !important;
+}
+
+/* the collapsed menu (below the lg breakpoint) */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    margin: 0.6rem 0 0.3rem;
+    padding: 0.4rem 0 0.7rem;
+    border-top: 1px solid rgba(242, 182, 50, 0.25);
+  }
+
+  .navbar-collapse .nav-link {
+    padding: 0.45rem 0;
+  }
+
+  .navbar .navbar-nav.me-auto .nav-link.active::after {
+    right: auto;
+    left: 0;
+    width: 1.6rem;
+  }
+
+  .navbar .navbar-nav > .nav-item form,
+  .navbar .form-control[type="search"],
+  .navbar .form-control[type="search"]:focus {
+    width: 100%;
+  }
+
+  .navbar .algolia-autocomplete {
+    width: 100%;
+  }
 }
 
 .dropdown-menu {
@@ -158,24 +339,47 @@ hr {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
-.navbar .form-control {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(155, 189, 209, 0.35);
-  border-radius: 999px;
-  color: var(--pp-parchment);
-  padding-left: 1rem;
+.navbar form[role="search"] {
+  display: flex;
+  align-items: center;
+  margin: 0;
 }
 
-.navbar .form-control::placeholder {
+/* a recessed ship's-log slot with a brass rim and a spyglass; it widens while you type */
+.navbar .form-control[type="search"] {
+  width: 13rem;
+  height: 2.35rem;
+  padding: 0 0.9rem 0 2.5rem;
+  background: rgba(5, 11, 19, 0.72) var(--pp-spyglass) no-repeat 0.8rem 50% / 1.1rem 1.1rem;
+  border: 1px solid rgba(201, 163, 90, 0.6);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 216, 119, 0.16);
+  color: var(--pp-parchment);
+  font-size: 0.98rem;
+  transition: width 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar .form-control[type="search"]::placeholder {
   color: var(--pp-foam);
   opacity: 0.85;
 }
 
-.navbar .form-control:focus {
-  background-color: rgba(255, 255, 255, 0.1);
+.navbar .form-control[type="search"]:hover {
+  border-color: var(--pp-gold-dim);
+}
+
+.navbar .form-control[type="search"]:focus {
+  width: 17rem;
+  background-color: rgba(5, 11, 19, 0.92);
   border-color: var(--pp-gold);
-  box-shadow: 0 0 0 0.2rem rgba(242, 182, 50, 0.25);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 0 0 0.2rem rgba(242, 182, 50, 0.22);
   color: var(--pp-parchment);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .form-control[type="search"] {
+    transition: none;
+  }
 }
 
 /* search results */
@@ -212,6 +416,8 @@ mark,
 
 /* ---- Headings ------------------------------------------------------------ */
 
+/* blackletter for the page title, the section titles and the brand; it gets hard
+   to read small, so h3 and below use the body face (see below) */
 h1,
 h2,
 h3,
@@ -238,25 +444,44 @@ main h2 {
   border-bottom: 1px solid rgba(242, 182, 50, 0.35);
 }
 
+/* an anchor from the Font Awesome set that pkgdown already loads */
 main h2::before {
-  content: "\2693\FE0E";
+  content: "\f13d";
   display: inline-block;
   margin-right: 0.55rem;
-  font-family: "Fira Sans", sans-serif;
-  font-size: 0.7em;
+  font-family: var(--pp-icon-font);
+  font-size: 0.62em;
+  font-weight: 900;
   color: var(--pp-gold-dim);
-  vertical-align: 0.1em;
+  vertical-align: 0.12em;
+}
+
+main h3,
+main h4,
+main h5,
+main h6 {
+  font-family: var(--pp-subheading-font);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 main h3 {
   color: var(--pp-parchment);
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   margin-top: 1.9rem;
 }
 
 main h4 {
   color: var(--pp-foam);
   font-size: 1.25rem;
+}
+
+/* digits are wrapped by extra.js: Pirata One's zero looks like an 8 */
+.pp-num {
+  font-family: var(--pp-subheading-font);
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 /* keep pkgdown's anchor links unobtrusive */
@@ -271,7 +496,7 @@ h4:hover .anchor {
   opacity: 1;
 }
 
-/* ---- Page header and logo ------------------------------------------------ */
+/* ---- Page header and home logo ------------------------------------------- */
 
 .page-header {
   position: relative;
@@ -280,27 +505,28 @@ h4:hover .anchor {
   margin-bottom: 1.8rem;
 }
 
-/* pkgdown sets `img.logo` / `.template-home img.logo` to a fixed width, so
-   these selectors are written to outrank them */
-.page-header img.logo {
-  float: right;
-  height: 4.5rem;
-  width: auto;
-  margin: 0.2rem 0 0.5rem 1.25rem;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
-  transition: transform 0.35s ease;
+.template-home .page-header {
+  padding-bottom: 0.3rem;
+  margin-bottom: 1rem;
 }
 
-/* the home page gets the full-size jolly roger */
-.template-home .page-header img.logo {
-  height: 9rem;
-  width: auto;
-  margin-left: 1.5rem;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(242, 182, 50, 0.22));
+/* the hex sits at the top of the home sidebar (a pkgdown sidebar component) */
+.template-home aside .jolly-roger h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.page-header img.logo:hover {
-  transform: rotate(-5deg) scale(1.05);
+.template-home aside .jolly-roger ul,
+.template-home aside .jolly-roger li,
+.template-home aside .jolly-roger p {
+  margin: 0;
+  padding: 0;
 }
 
 .template-home aside .pirateplyr-logo {
@@ -323,35 +549,173 @@ h4:hover .anchor {
   color: var(--pp-foam);
 }
 
-/* the README tagline becomes a scroll-like banner */
+/* ---- Parchment: the home tagline and the cheat-sheet callouts ------------- */
+
+/* quiet default for any other quotation */
 blockquote {
+  margin: 1.4rem 0;
+  padding: 0.4rem 1.2rem;
+  border-left: 4px solid var(--pp-gold-dim);
+  color: var(--pp-foam);
+  font-style: italic;
+}
+
+/* The README tagline is a sheet of aged parchment, slightly torn on all four sides. The ::before layer holds the
+   paper (stains, foxing, two creases, double ink rules), is masked to a ragged outline and is edged with a thin
+   pale fibre line; a wax seal sits at the left. The drop shadow follows the torn outline. The artwork lives in
+   the --pp-* properties. */
+.template-home main blockquote {
   position: relative;
-  margin: 1.6rem 0;
-  padding: 1.05rem 1.5rem 1.05rem 3.6rem;
-  background: linear-gradient(135deg, rgba(31, 74, 110, 0.6), rgba(14, 29, 49, 0.85));
-  border: 1px solid rgba(242, 182, 50, 0.45);
-  border-left: 6px solid var(--pp-gold);
-  border-radius: 10px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-  color: var(--pp-parchment);
+  margin: 2rem 0.6rem;
+  padding: 1.6rem 2.6rem 1.6rem 5.6rem;
+  border: 0;
+  color: var(--pp-ink);
   font-family: var(--pp-heading-font);
   font-size: 1.55rem;
+  font-style: normal;
   line-height: 1.3;
+  text-shadow: 0 0 0.6px rgba(43, 29, 14, 0.7);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5));
 }
 
-blockquote::before {
-  content: "\2693\FE0E";
+.template-home main blockquote::before {
+  content: "";
   position: absolute;
-  left: 1.05rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: "Fira Sans", sans-serif;
-  font-size: 1.7rem;
-  color: var(--pp-gold);
+  inset: 0;
+  z-index: -1;
+  background:
+    /* the pale fibres along the torn edge */
+    var(--pp-torn-fringe) center / 100% 100% no-repeat,
+    /* two ink rules under the top edge and two above the bottom edge */
+    linear-gradient(90deg, transparent, rgba(43, 29, 14, 0.5) 5%, rgba(43, 29, 14, 0.5) 95%, transparent) center 0.72rem / calc(100% - 5rem) 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(43, 29, 14, 0.4) 5%, rgba(43, 29, 14, 0.4) 95%, transparent) center 0.95rem / calc(100% - 5rem) 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(43, 29, 14, 0.5) 5%, rgba(43, 29, 14, 0.5) 95%, transparent) center calc(100% - 0.72rem) / calc(100% - 5rem) 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(43, 29, 14, 0.4) 5%, rgba(43, 29, 14, 0.4) 95%, transparent) center calc(100% - 0.95rem) / calc(100% - 5rem) 1px no-repeat,
+    /* two creases, where the sheet was once folded in three */
+    linear-gradient(90deg, transparent calc(33% - 6px), rgba(95, 60, 20, 0.12) calc(33% - 1px), rgba(255, 246, 220, 0.26) 33%, transparent calc(33% + 8px)),
+    linear-gradient(90deg, transparent calc(66% - 6px), rgba(95, 60, 20, 0.12) calc(66% - 1px), rgba(255, 246, 220, 0.26) 66%, transparent calc(66% + 8px)),
+    /* water stains, foxing, mottling and fibres */
+    var(--pp-stain-a) left top / 260px 180px no-repeat,
+    var(--pp-stain-b) right bottom / 300px 170px no-repeat,
+    var(--pp-foxing) 0 0 / 480px 240px,
+    var(--pp-mottle) 0 0 / 800px 400px,
+    var(--pp-fibre) 0 0 / 400px 300px,
+    var(--pp-grain) 0 0 / 180px 180px,
+    radial-gradient(ellipse 80% 120% at 50% 40%, #f6ebc9 0%, #ead7a5 55%, #cfb27a 100%);
+  /* edges darkened and burnt by age */
+  box-shadow: inset 0 0 34px rgba(120, 76, 24, 0.5), inset 0 0 5px rgba(70, 40, 10, 0.5);
+  -webkit-mask: var(--pp-torn) center / 100% 100% no-repeat;
+  mask: var(--pp-torn) center / 100% 100% no-repeat;
 }
 
-blockquote p {
+.template-home main blockquote > p {
   margin: 0;
+}
+
+/* a wax seal stamped with an anchor */
+.template-home main blockquote > p:first-child::before {
+  content: "";
+  position: absolute;
+  left: 1.3rem;
+  top: 50%;
+  width: 3.8rem;
+  height: 3.8rem;
+  background: var(--pp-wax) center / contain no-repeat;
+  transform: translateY(-50%) rotate(-7deg);
+  filter: drop-shadow(0 3px 3px rgba(60, 12, 12, 0.55));
+}
+
+.template-home main blockquote strong {
+  color: #1b1206;
+  font-weight: 400;
+}
+
+/* inline code on paper needs ink, not gold */
+.template-home main blockquote :not(pre) > code,
+.pp-note :not(pre) > code,
+.pp-tip :not(pre) > code,
+.pp-warning :not(pre) > code {
+  background: rgba(43, 29, 14, 0.09);
+  border-color: rgba(43, 29, 14, 0.28);
+  color: #5a2f0b;
+}
+
+/* cheat-sheet callouts reuse the paper: <div class="pp-note"> and friends */
+.pp-note,
+.pp-tip,
+.pp-warning {
+  --pp-callout-accent: var(--pp-tide);
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 3.1rem 1.4rem 1rem 1.5rem;
+  background: var(--pp-paper-bg);
+  border: 1px solid rgba(43, 29, 14, 0.35);
+  border-left: 6px solid var(--pp-callout-accent);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(125, 90, 36, 0.28);
+  color: var(--pp-ink);
+}
+
+.pp-tip {
+  --pp-callout-accent: #c98d1e;
+}
+
+.pp-warning {
+  --pp-callout-accent: #b83b41;
+}
+
+.pp-note::before,
+.pp-tip::before,
+.pp-warning::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 0.65rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--pp-callout-icon) center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.pp-note::after,
+.pp-tip::after,
+.pp-warning::after {
+  content: var(--pp-callout-title);
+  position: absolute;
+  left: 3.4rem;
+  top: 0.7rem;
+  font-family: var(--pp-heading-font);
+  font-size: 1.45rem;
+  line-height: 1.7rem;
+  color: var(--pp-ink);
+}
+
+.pp-note {
+  --pp-callout-title: "Cap'n's note";
+  --pp-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.5' fill='%23f7eed6' stroke='%237d5a24' stroke-width='2'/%3E%3Cpath d='M12 3.8 L14.4 12 L9.6 12 Z' fill='%23c4474d'/%3E%3Cpath d='M12 20.2 L14.4 12 L9.6 12 Z' fill='%23334b63'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23d9b45a' stroke='%237d5a24' stroke-width='.8'/%3E%3C/svg%3E");
+}
+
+.pp-tip {
+  --pp-callout-title: "Treasure tip";
+  --pp-callout-icon: url("chest.webp");
+}
+
+.pp-warning {
+  --pp-callout-title: "Shoals ahead";
+  --pp-callout-icon: url("skull.webp");
+}
+
+.pp-note > :last-child,
+.pp-tip > :last-child,
+.pp-warning > :last-child {
+  margin-bottom: 0;
+}
+
+.pp-note a,
+.pp-tip a,
+.pp-warning a {
+  color: #7a3b05;
+  text-decoration-color: rgba(122, 59, 5, 0.5);
 }
 
 /* ---- Code ---------------------------------------------------------------- */
@@ -464,6 +828,17 @@ div.sourceCode:hover .btn-copy-ex,
   --bs-btn-active-color: var(--pp-abyss);
 }
 
+.btn-outline-primary {
+  --bs-btn-color: var(--pp-gold);
+  --bs-btn-border-color: var(--pp-gold);
+  --bs-btn-hover-bg: var(--pp-gold);
+  --bs-btn-hover-border-color: var(--pp-gold);
+  --bs-btn-hover-color: var(--pp-abyss);
+  --bs-btn-active-bg: var(--pp-gold-dim);
+  --bs-btn-active-border-color: var(--pp-gold-dim);
+  --bs-btn-active-color: var(--pp-abyss);
+}
+
 /* ---- Tables (the README verb table, ledger style) ------------------------ */
 
 table,
@@ -489,10 +864,10 @@ table thead th {
   background: linear-gradient(180deg, rgba(31, 74, 110, 0.75), rgba(20, 48, 77, 0.75));
   border-bottom: 2px solid var(--pp-gold);
   color: var(--pp-gold);
-  font-family: var(--pp-heading-font);
-  font-size: 1.15rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  font-family: var(--pp-subheading-font);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   padding: 0.65rem 0.9rem;
 }
 
@@ -522,14 +897,29 @@ table tbody tr:hover > * {
 
 /* ---- Reference index and topic pages ------------------------------------- */
 
-/* each group of verbs is a chart panel */
+/* pkgdown emits every group as two `div.section.level2`: one holding the title
+   and description (plus an empty <dl>), one holding the list of topics. Style
+   them as the top and bottom half of a single chart panel. The gradient runs
+   left to right so the two halves meet without a seam. */
 .template-reference-index main .section.level2 {
-  margin: 0 0 1.5rem;
+  margin: 0;
   padding: 1.1rem 1.5rem 1.2rem;
-  background: linear-gradient(160deg, var(--pp-deep), var(--pp-abyss));
+  background: linear-gradient(90deg, var(--pp-deep), var(--pp-abyss));
   border: 1px solid rgba(155, 189, 209, 0.2);
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.template-reference-index main .section.level2:has(> h2) {
+  margin-top: 1.6rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.template-reference-index main .section.level2:not(:has(> h2)) {
+  padding-top: 0.2rem;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.35);
 }
 
 .template-reference-index main .section.level2 > h2 {
@@ -538,6 +928,7 @@ table tbody tr:hover > * {
 
 .template-reference-index .section-desc,
 .template-reference-index .section-desc p {
+  margin-bottom: 0;
   color: var(--pp-foam);
   font-style: italic;
 }
@@ -548,6 +939,10 @@ table tbody tr:hover > * {
   grid-template-columns: minmax(8rem, 15rem) 1fr;
   gap: 0.45rem 1.4rem;
   margin: 0.6rem 0 0;
+}
+
+.template-reference-index main dl:empty {
+  display: none;
 }
 
 .template-reference-index main dt,
@@ -582,6 +977,66 @@ table tbody tr:hover > * {
   }
 }
 
+/* ---- Cheat sheet: every ### section is a card ---------------------------- */
+
+/* Quarto articles wrap sections in <section>; other pkgdown pages use
+   div.section, so these rules only reach the cheat sheet */
+main section.level3 {
+  --pp-card-icon: url("chest.webp");
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 1.1rem 1.4rem 1.2rem;
+  background: linear-gradient(160deg, rgba(20, 48, 77, 0.55), rgba(8, 17, 29, 0.7));
+  border: 1px solid rgba(155, 189, 209, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+main section.level3 > h3 {
+  position: relative;
+  min-height: 2.1rem;
+  margin-top: 0;
+  padding-left: 2.8rem;
+}
+
+main section.level3 > h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2.1rem;
+  height: 2.1rem;
+  transform: translateY(-50%);
+  background: var(--pp-card-icon) center / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+}
+
+main section.level3 > pre,
+main section.level3 > div.sourceCode > pre {
+  border-left-width: 3px;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.3);
+}
+
+main section.level3 > :last-child {
+  margin-bottom: 0;
+}
+
+/* an icon per section, from the illustrated set */
+main section.level3:has(> #prepare-the-logbook) { --pp-card-icon: url("map.webp"); }
+main section.level3:has(> #data-filtering-and-selection) { --pp-card-icon: url("sword.webp"); }
+main section.level3:has(> #data-transformation) { --pp-card-icon: url("whisky.webp"); }
+main section.level3:has(> #sorting-and-arrangement) { --pp-card-icon: url("wheel.webp"); }
+main section.level3:has(> #grouping-and-summarizing) { --pp-card-icon: url("hat.webp"); }
+main section.level3:has(> #data-inspection) { --pp-card-icon: url("spyglass.webp"); }
+main section.level3:has(> #slicing-rows) { --pp-card-icon: url("cannon.webp"); }
+main section.level3:has(> #rearranging-and-renaming-columns) { --pp-card-icon: url("chest.webp"); }
+main section.level3:has(> #row-by-row-and-many-rows-per-crew) { --pp-card-icon: url("parrot.webp"); }
+main section.level3:has(> #more-headcounts) { --pp-card-icon: url("coin.webp"); }
+main section.level3:has(> #lashing-and-braiding) { --pp-card-icon: url("hook.webp"); }
+/* the patterns and the joins get one icon per group */
+main section.level2:has(> #common-voyages-that-slap) section.level3 { --pp-card-icon: url("flag.webp"); }
+main section.level2:has(> #banding-together-joins) section.level3 { --pp-card-icon: url("ship.webp"); }
+
 /* ---- Sidebar ------------------------------------------------------------- */
 
 aside h2 {
@@ -589,9 +1044,9 @@ aside h2 {
   padding: 0;
   border: 0;
   color: var(--pp-gold);
-  font-family: "Fira Sans", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--pp-subheading-font);
+  font-size: 0.82rem;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -622,6 +1077,100 @@ aside small {
   background-color: rgba(242, 182, 50, 0.08);
   border-left-color: var(--pp-gold);
   color: var(--pp-gold);
+}
+
+/* ---- 404 (.github/404.md) ------------------------------------------------- */
+
+.pp-404 {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 1.5rem 3.5rem;
+  margin: 1rem 0 2rem;
+}
+
+.pp-404-text {
+  flex: 1 1 18rem;
+  font-size: 1.2rem;
+}
+
+.pp-404-text::before {
+  content: "";
+  display: block;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 0.8rem;
+  background: url("skull.webp") center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+.pp-404-art {
+  flex: 0 0 auto;
+  width: clamp(8rem, 22vw, 12rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: url("wheel.webp") center / contain no-repeat;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pp-404-art {
+    animation: pp-helm 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pp-helm {
+  from {
+    transform: rotate(-14deg);
+  }
+
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+/* ---- Back-to-top anchor --------------------------------------------------- */
+
+.pp-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1040;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--pp-abyss);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, var(--pp-gold-bright), var(--pp-gold) 58%, var(--pp-gold-dim));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(242, 182, 50, 0.35);
+  color: var(--pp-abyss);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.pp-top::before {
+  content: "\f13d";
+  font-family: var(--pp-icon-font);
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pp-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.pp-top:hover,
+.pp-top:focus-visible {
+  color: var(--pp-abyss);
+  filter: brightness(1.08);
 }
 
 /* ---- Footer -------------------------------------------------------------- */
@@ -665,6 +1214,24 @@ footer > * {
   padding-right: clamp(7.5rem, 14vw, 10rem);
 }
 
+footer p {
+  margin: 0 0 0.3rem;
+}
+
+.pkgdown-footer-left p:last-child {
+  color: var(--pp-gold-dim);
+  font-style: italic;
+}
+
+.pkgdown-footer-left .fa-solid {
+  margin: 0 0.1rem;
+  color: var(--pp-gold-dim);
+}
+
+.pkgdown-footer-right a {
+  color: var(--pp-gold);
+}
+
 footer::after {
   content: "";
   position: absolute;
@@ -678,10 +1245,6 @@ footer::after {
   filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.5));
   transform-origin: 55% 60%;
   animation: pp-galley-sway 7s ease-in-out infinite;
-}
-
-.pkgdown-footer-left p::after {
-  content: " \1F3F4\200D\2620\FE0F";
 }
 
 @keyframes pp-swell {
@@ -711,7 +1274,8 @@ footer::after {
     animation: none;
   }
 
-  .page-header img.logo,
+  .pp-background-images img,
+  .pp-top,
   .template-home aside .pirateplyr-logo,
   .btn-copy-ex {
     transition: none;
@@ -725,14 +1289,21 @@ footer::after {
 /* ---- Small screens ------------------------------------------------------- */
 
 @media (max-width: 575.98px) {
-  .page-header img.logo,
-  .template-home .page-header img.logo {
-    height: 5rem;
-    margin-left: 1rem;
+  .template-home main blockquote {
+    margin: 1.8rem 0.4rem;
+    padding: 1.35rem 1.3rem 1.35rem 4.3rem;
+    font-size: 1.3rem;
   }
 
-  blockquote {
-    font-size: 1.3rem;
-    padding-left: 3.1rem;
+  .template-home main blockquote > p:first-child::before {
+    left: 0.8rem;
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+
+  .pp-note,
+  .pp-tip,
+  .pp-warning {
+    padding-right: 1rem;
   }
 }

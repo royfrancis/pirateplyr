@@ -1,7 +1,7 @@
 ---
-title: "Cheat Sheet 🏴‍☠️⚓️"
+title: "Cheat Sheet"
 vignette: >
-  %\VignetteIndexEntry{Cheat Sheet 🏴‍☠️⚓️}
+  %\VignetteIndexEntry{Cheat Sheet}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,7 +17,9 @@ knitr::opts_chunk$set(
 
 ## Welcome Aboard
 
+::: {.pp-note}
 **Remember**: This be dplyr with a Jolly Roger. Everything that works in dplyr sails here too!
+:::
 
 *May yer cannons fire true and yer data never sink! Arrr!* 🦜💰
 
@@ -295,20 +297,24 @@ Attachin' pirateplyr also attaches dplyr, so every dplyr verb and helper (`n()`,
 
 ## Pro Tips
 
+::: {.pp-tip}
 1. **Hoist the pipes**: Use `|>` or `%>%` to keep the current steady.
 2. **Ransack early**: Select the treasure first for faster voyages.
 3. **Crew smartly**: Group before tallying.
 4. **Mutiny after duty**: Ungroup once the crew's report is logged.
 5. **Yoink wisely**: Use `yoink()` when ye need a vector, not a whole ship.
+:::
 
 ## Debugging tips
 
+::: {.pp-warning}
 If something's not working:
 
 - Check your parentheses and commas
 - Make sure you're piping (`|>`) between functions
 - Verify column names (they're case-sensitive)
 - Use `glimpse()` or `head()` between steps to check your data
+:::
 
 ## Most common combos
 

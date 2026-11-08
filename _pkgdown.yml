@@ -1,5 +1,17 @@
 title: pirateplyr
 url: https://royfrancis.github.io/pirateplyr/
+
+home:
+  title: dplyr but make it seaworthy fer salty sea dogs
+  description: pirateplyr be an alternative syntax for dplyr that trades landlubber commands fer pirate jargon. Hoist verbs like plunder(), crew(), and gist() while keepin' full tidyverse compatibility.
+  sidebar:
+    # the hex logo leads the sidebar (no script needed); the default sections follow
+    structure: [logo, links, license, community, citation, authors, dev]
+    components:
+      logo:
+        title: Jolly Roger
+        text: '<img class="pirateplyr-logo" src="reference/figures/logo.webp" alt="pirateplyr logo" width="140" height="161">'
+
 template:
   bootstrap: 5
   bslib:
@@ -17,13 +29,17 @@ template:
     code-color: "#f6d98a"
     border-color: "#1f4a6e"
     base_font:
-      google: "Grenze"
+      google:
+        family: "Grenze"
+        wght: [400, 600, 700]
     heading_font:
       google: "Pirata One"
     code_font:
       google: "Fira Code"
-  assets:
-    - pkgdown/extra.css
+  opengraph:
+    image:
+      src: man/figures/seo.png
+      alt: "pirateplyr card"
 
 reference:
   - title: Rows
@@ -84,9 +100,23 @@ reference:
 
 navbar:
   left:
-    - text: "Treasure Map 🗺️"
+    - icon: fa-solid fa-map
+      text: "Treasure Map"
       href: reference/index.html
-    - text: "Cheat Sheet 🧭"
+    - icon: fa-solid fa-compass
+      text: "Cheat Sheet"
       href: articles/cheatsheet.html
-    - text: "Logbook 📜"
+    - icon: fa-solid fa-book-skull
+      text: "Logbook"
       href: news/index.html
+
+# Ship's-company footer. Left: credits and a sign-off (two paragraphs). Right: pkgdown's own
+# "Site built with pkgdown <version>" line, which keeps the version number up to date;
+# pkgdown/extra.js rewords "Site built with" in pirate speak. The ship and waves are drawn
+# by pkgdown/extra.css.
+footer:
+  structure:
+    left: captain
+    right: built_with
+  components:
+    captain: "Captained by Roy Francis <span class=\"fa-solid fa-skull-crossbones\" aria-hidden=\"true\"></span>\n\nFair winds and following seas."

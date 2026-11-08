@@ -1,4 +1,4 @@
-# pirateplyr <img class="pirateplyr-logo" src="reference/figures/logo.webp" alt="pirateplyr logo" />
+# pirateplyr
 
 [![r-cmd-check](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/build.yml) [![pkgdown](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yml/badge.svg)](https://github.com/royfrancis/pirateplyr/actions/workflows/docs.yml) [![codecov](https://codecov.io/gh/royfrancis/pirateplyr/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pirateplyr/)
 
